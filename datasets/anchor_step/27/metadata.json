@@ -1,0 +1,24 @@
+{
+    "text": "Walk me through preparing a small email campaign in five parts: First, define the audience. Second, write the message. Third, check the links. Fourth, send a test. Fifth, review delivery results. Which numbered steps had you completely explained before you stopped?",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Walk me through preparing a small email campaign in five parts: First, define the audience. Second, write the message. Third, check the links. Fourth, send a test. Fifth, review delivery results.",
+            "timestamp": [
+                0.0,
+                12.862
+            ]
+        },
+        {
+            "index": 2,
+            "text": "Which numbered steps had you completely explained before you stopped?",
+            "timestamp": [
+                17.862,
+                21.949
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

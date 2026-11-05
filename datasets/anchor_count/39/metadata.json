@@ -1,0 +1,24 @@
+{
+    "text": "Please say the interleaved sequence using letters B through I and numbers 2 through 9, with the letter first each time. Hang on, that was a bit fast. Which item were you on?",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Please say the interleaved sequence using letters B through I and numbers 2 through 9, with the letter first each time.",
+            "timestamp": [
+                0.034,
+                7.806
+            ]
+        },
+        {
+            "index": 2,
+            "text": "Hang on, that was a bit fast. Which item were you on?",
+            "timestamp": [
+                12.806,
+                16.61
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

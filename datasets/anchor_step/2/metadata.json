@@ -1,0 +1,24 @@
+{
+    "text": "Walk me through planning a balcony garden in four steps: First, check the light. Second, choose containers. Third, match plants to the light. Fourth, set a watering routine. Which numbered item came immediately before the one you were explaining when you stopped?",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Walk me through planning a balcony garden in four steps: First, check the light. Second, choose containers. Third, match plants to the light. Fourth, set a watering routine.",
+            "timestamp": [
+                0.002,
+                12.35
+            ]
+        },
+        {
+            "index": 2,
+            "text": "Which numbered item came immediately before the one you were explaining when you stopped?",
+            "timestamp": [
+                17.35,
+                22.401
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

@@ -1,0 +1,24 @@
+{
+    "text": "Describe this vinegar and baking-soda demonstration in four steps: First, measure the ingredients. Second, combine them in an open container. Third, observe the bubbles. Fourth, explain the reaction and clean up safely. Which numbered items had you completely explained before you stopped?",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Describe this vinegar and baking-soda demonstration in four steps: First, measure the ingredients. Second, combine them in an open container. Third, observe the bubbles. Fourth, explain the reaction and clean up safely.",
+            "timestamp": [
+                0.0,
+                15.582
+            ]
+        },
+        {
+            "index": 2,
+            "text": "Which numbered items had you completely explained before you stopped?",
+            "timestamp": [
+                20.582,
+                24.483
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

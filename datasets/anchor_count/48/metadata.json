@@ -1,0 +1,24 @@
+{
+    "text": "Please say the interleaved sequence using the full number range 1 through 6 and the full letter range A through F, with the number first each time. Hold on, my blender was loud. How far did you get?",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Please say the interleaved sequence using the full number range 1 through 6 and the full letter range A through F, with the number first each time.",
+            "timestamp": [
+                0.034,
+                8.574
+            ]
+        },
+        {
+            "index": 2,
+            "text": "Hold on, my blender was loud. How far did you get?",
+            "timestamp": [
+                13.574,
+                16.258
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

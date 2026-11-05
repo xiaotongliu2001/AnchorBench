@@ -1,0 +1,24 @@
+{
+    "text": "Explain how to design a small museum exhibit in four parts: First, choose one visitor question. Second, select objects that answer it. Third, arrange the labels. Fourth, add a closing prompt. Restart the item you were explaining when you stopped, then continue.",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Explain how to design a small museum exhibit in four parts: First, choose one visitor question. Second, select objects that answer it. Third, arrange the labels. Fourth, add a closing prompt.",
+            "timestamp": [
+                0.0,
+                12.574
+            ]
+        },
+        {
+            "index": 2,
+            "text": "Restart the item you were explaining when you stopped, then continue.",
+            "timestamp": [
+                17.574,
+                21.798
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

@@ -1,0 +1,24 @@
+{
+    "text": "Explain a mobile-app release in five stages: First, freeze the candidate build. Second, run smoke tests. Third, submit the store package. Fourth, wait for approval. Fifth, watch crash reports after release. Which numbered step had you completely finished before you stopped?",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Explain a mobile-app release in five stages: First, freeze the candidate build. Second, run smoke tests. Third, submit the store package. Fourth, wait for approval. Fifth, watch crash reports after release.",
+            "timestamp": [
+                0.0,
+                15.39
+            ]
+        },
+        {
+            "index": 2,
+            "text": "Which numbered step had you completely finished before you stopped?",
+            "timestamp": [
+                20.39,
+                23.772
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

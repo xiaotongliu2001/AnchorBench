@@ -1,0 +1,24 @@
+{
+    "text": "Explain four steps for diagnosing a login failure: First, check the account name. Second, verify the password. Third, inspect the network. Fourth, use account recovery. Which step had you completely finished explaining just before you stopped?",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Explain four steps for diagnosing a login failure: First, check the account name. Second, verify the password. Third, inspect the network. Fourth, use account recovery.",
+            "timestamp": [
+                0.002,
+                11.646
+            ]
+        },
+        {
+            "index": 2,
+            "text": "Which step had you completely finished explaining just before you stopped?",
+            "timestamp": [
+                16.646,
+                21.056
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

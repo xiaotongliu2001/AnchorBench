@@ -1,0 +1,24 @@
+{
+    "text": "Please say the Greek alphabet letters in reverse order from mu through gamma, including both endpoints. Hold on, my blender got loud. What item came immediately before the most recently completed sequence item?",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Please say the Greek alphabet letters in reverse order from mu through gamma, including both endpoints.",
+            "timestamp": [
+                0.034,
+                5.502
+            ]
+        },
+        {
+            "index": 2,
+            "text": "Hold on, my blender got loud. What item came immediately before the most recently completed sequence item?",
+            "timestamp": [
+                10.502,
+                16.418
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

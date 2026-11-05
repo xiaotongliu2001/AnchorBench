@@ -1,0 +1,24 @@
+{
+    "text": "Say the alphabet from A to M nice and clearly. What comes next?",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Say the alphabet from A to M nice and clearly.",
+            "timestamp": [
+                0.13,
+                3.294
+            ]
+        },
+        {
+            "index": 2,
+            "text": "What comes next?",
+            "timestamp": [
+                8.294,
+                9.378
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

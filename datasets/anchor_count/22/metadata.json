@@ -1,0 +1,24 @@
+{
+    "text": "Say the hexadecimal digits from E down to five, descending, with A through F spoken as letter names, and zero through nine spoken as number words. How far did you get?",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Say the hexadecimal digits from E down to five, descending, with A through F spoken as letter names, and zero through nine spoken as number words.",
+            "timestamp": [
+                0.066,
+                8.67
+            ]
+        },
+        {
+            "index": 2,
+            "text": "How far did you get?",
+            "timestamp": [
+                13.67,
+                14.914
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

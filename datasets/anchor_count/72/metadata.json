@@ -1,0 +1,24 @@
+{
+    "text": "Please say the Greek alphabet in order. Forward from alpha through omega. Hang on, my blender was loud. Please continue from the correct spot.",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Please say the Greek alphabet in order. Forward from alpha through omega.",
+            "timestamp": [
+                0.002,
+                4.51
+            ]
+        },
+        {
+            "index": 2,
+            "text": "Hang on, my blender was loud. Please continue from the correct spot.",
+            "timestamp": [
+                9.51,
+                13.762
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

@@ -1,0 +1,24 @@
+{
+    "text": "Read the letters from A to J. Can you repeat the last letter you completed?",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Read the letters from A to J.",
+            "timestamp": [
+                0.066,
+                1.886
+            ]
+        },
+        {
+            "index": 2,
+            "text": "Can you repeat the last letter you completed?",
+            "timestamp": [
+                6.886,
+                9.122
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

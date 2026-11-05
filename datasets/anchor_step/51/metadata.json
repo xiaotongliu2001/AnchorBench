@@ -1,0 +1,24 @@
+{
+    "text": "Explain how a rainbow forms in four sections: sunlight enters a drop, light bends, colors separate, and light exits toward the observer. Repeat only the part of the section you had already said when you stopped.",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Explain how a rainbow forms in four sections: sunlight enters a drop, light bends, colors separate, and light exits toward the observer.",
+            "timestamp": [
+                0.066,
+                9.15
+            ]
+        },
+        {
+            "index": 2,
+            "text": "Repeat only the part of the section you had already said when you stopped.",
+            "timestamp": [
+                14.15,
+                17.958
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

@@ -1,0 +1,24 @@
+{
+    "text": "Please say the hexadecimal digits descending from C down to 3, using letter names for A through F and number words for 0 through 9. Hold on. There was a loud clatter here. What has been covered so far?",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Please say the hexadecimal digits descending from C down to 3, using letter names for A through F and number words for 0 through 9.",
+            "timestamp": [
+                0.034,
+                9.95
+            ]
+        },
+        {
+            "index": 2,
+            "text": "Hold on. There was a loud clatter here. What has been covered so far?",
+            "timestamp": [
+                14.95,
+                19.906
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

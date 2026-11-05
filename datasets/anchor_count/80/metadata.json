@@ -1,0 +1,24 @@
+{
+    "text": "Please say the traditional seven rainbow colors in red to violet order. Wait, to confirm my spot, please continue from the correct color.",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Please say the traditional seven rainbow colors in red to violet order.",
+            "timestamp": [
+                0.002,
+                4.222
+            ]
+        },
+        {
+            "index": 2,
+            "text": "Wait, to confirm my spot, please continue from the correct color.",
+            "timestamp": [
+                9.222,
+                13.25
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

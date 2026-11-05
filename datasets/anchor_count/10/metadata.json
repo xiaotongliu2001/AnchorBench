@@ -1,0 +1,24 @@
+{
+    "text": "Tell me the days of the week, starting with Monday. How far did you get?",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Tell me the days of the week, starting with Monday.",
+            "timestamp": [
+                0.13,
+                2.59
+            ]
+        },
+        {
+            "index": 2,
+            "text": "How far did you get?",
+            "timestamp": [
+                7.59,
+                8.61
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

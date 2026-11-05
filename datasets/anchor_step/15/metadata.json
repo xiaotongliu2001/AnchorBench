@@ -1,0 +1,24 @@
+{
+    "text": "Plan a relaxed weekend in five steps: First, choose the main destination. Second, check travel time. Third, reserve one activity. Fourth, leave open time. Fifth, confirm the return plan. Repeat only the part of the item you had already said when you stopped.",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Plan a relaxed weekend in five steps: First, choose the main destination. Second, check travel time. Third, reserve one activity. Fourth, leave open time. Fifth, confirm the return plan.",
+            "timestamp": [
+                0.034,
+                14.078
+            ]
+        },
+        {
+            "index": 2,
+            "text": "Repeat only the part of the item you had already said when you stopped.",
+            "timestamp": [
+                19.078,
+                22.977
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

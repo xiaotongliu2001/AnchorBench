@@ -1,0 +1,24 @@
+{
+    "text": "Explain how to plan a reliable morning commute in five steps: First, check the timetable. Second, allow extra time. Third, choose a backup route. Fourth, prepare the payment method. Fifth, check for delays before leaving. Which numbered step were you explaining when you stopped?",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Explain how to plan a reliable morning commute in five steps: First, check the timetable. Second, allow extra time. Third, choose a backup route. Fourth, prepare the payment method. Fifth, check for delays before leaving.",
+            "timestamp": [
+                0.0,
+                15.006
+            ]
+        },
+        {
+            "index": 2,
+            "text": "Which numbered step were you explaining when you stopped?",
+            "timestamp": [
+                20.006,
+                22.978
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

@@ -1,0 +1,24 @@
+{
+    "text": "Spell planet one letter at a time. How many letters remain?",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Spell planet one letter at a time.",
+            "timestamp": [
+                0.098,
+                2.174
+            ]
+        },
+        {
+            "index": 2,
+            "text": "How many letters remain?",
+            "timestamp": [
+                7.174,
+                8.61
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

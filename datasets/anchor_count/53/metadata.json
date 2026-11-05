@@ -1,0 +1,24 @@
+{
+    "text": "Please say the eight principal compass directions clockwise, starting at southeast and going through each direction once without repeating southeast. Before you continue, what is the first unspoken compass direction?",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Please say the eight principal compass directions clockwise, starting at southeast and going through each direction once without repeating southeast.",
+            "timestamp": [
+                0.098,
+                9.822
+            ]
+        },
+        {
+            "index": 2,
+            "text": "Before you continue, what is the first unspoken compass direction?",
+            "timestamp": [
+                14.822,
+                18.53
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

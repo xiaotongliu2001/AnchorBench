@@ -1,0 +1,24 @@
+{
+    "text": "Please read an interleaved sequence where each letter and each number is its own item, using letters D through K and numbers 4 through 11 with the letter first. Hold on, I'm writing this down. What item came immediately before the most recently completed sequence item?",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Please read an interleaved sequence where each letter and each number is its own item, using letters D through K and numbers 4 through 11 with the letter first.",
+            "timestamp": [
+                0.162,
+                13.438
+            ]
+        },
+        {
+            "index": 2,
+            "text": "Hold on, I'm writing this down. What item came immediately before the most recently completed sequence item?",
+            "timestamp": [
+                18.438,
+                25.826
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

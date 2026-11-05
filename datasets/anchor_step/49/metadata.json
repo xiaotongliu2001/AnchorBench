@@ -1,0 +1,24 @@
+{
+    "text": "Explain how to design a useful interview question set in five parts: First, define the skill. Second, write one core question. Third, add a request for evidence. Fourth, choose a consistent scoring rule. Fifth, test the questions. Which numbered section had you completely finished before you stopped?",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Explain how to design a useful interview question set in five parts: First, define the skill. Second, write one core question. Third, add a request for evidence. Fourth, choose a consistent scoring rule. Fifth, test the questions.",
+            "timestamp": [
+                0.354,
+                18.334
+            ]
+        },
+        {
+            "index": 2,
+            "text": "Which numbered section had you completely finished before you stopped?",
+            "timestamp": [
+                23.334,
+                26.937
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

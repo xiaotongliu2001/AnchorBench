@@ -1,0 +1,24 @@
+{
+    "text": "Please say the powers of two in descending order from two to the eleventh, which is two thousand forty-eight, down through two to the second, which is four. Hang on, my blender got loud for a second. How many are left?",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Please say the powers of two in descending order from two to the eleventh, which is two thousand forty-eight, down through two to the second, which is four.",
+            "timestamp": [
+                0.034,
+                8.574
+            ]
+        },
+        {
+            "index": 2,
+            "text": "Hang on, my blender got loud for a second. How many are left?",
+            "timestamp": [
+                13.574,
+                16.578
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

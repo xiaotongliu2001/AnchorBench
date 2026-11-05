@@ -1,0 +1,24 @@
+{
+    "text": "Please say the eight principal compass directions clockwise, starting at northeast and going around once without repeating northeast. Wait, that was a bit fast. How far did you get?",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Please say the eight principal compass directions clockwise, starting at northeast and going around once without repeating northeast.",
+            "timestamp": [
+                0.098,
+                7.038
+            ]
+        },
+        {
+            "index": 2,
+            "text": "Wait, that was a bit fast. How far did you get?",
+            "timestamp": [
+                12.038,
+                14.658
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

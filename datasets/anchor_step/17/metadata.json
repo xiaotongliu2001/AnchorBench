@@ -1,0 +1,24 @@
+{
+    "text": "Explain four preparations for a rainy weekend trip: First, check the weather. Second, choose a route. Third, pack rain protection. Fourth, allow extra time. Explain the purpose of each. Which item came immediately before the one you were explaining when you stopped?",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Explain four preparations for a rainy weekend trip: First, check the weather. Second, choose a route. Third, pack rain protection. Fourth, allow extra time. Explain the purpose of each.",
+            "timestamp": [
+                0.0,
+                12.19
+            ]
+        },
+        {
+            "index": 2,
+            "text": "Which item came immediately before the one you were explaining when you stopped?",
+            "timestamp": [
+                17.19,
+                21.135
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

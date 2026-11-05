@@ -1,0 +1,24 @@
+{
+    "text": "Please say the hexadecimal digits in ascending order from 1 through D, speaking 0 through 9 as number words and A through F as letter names. Hang on, I'm writing this down. Please continue from the correct spot.",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Please say the hexadecimal digits in ascending order from 1 through D, speaking 0 through 9 as number words and A through F as letter names.",
+            "timestamp": [
+                0.002,
+                7.646
+            ]
+        },
+        {
+            "index": 2,
+            "text": "Hang on, I'm writing this down. Please continue from the correct spot.",
+            "timestamp": [
+                12.646,
+                16.034
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

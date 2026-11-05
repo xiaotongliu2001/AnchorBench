@@ -1,0 +1,24 @@
+{
+    "text": "Please say the interleaved sequence with letters C through F and numbers 3 through 6, starting with the letter first and alternating each letter with its matching number. Hold on, I missed one part. What item came immediately before the most recently completed sequence item.",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Please say the interleaved sequence with letters C through F and numbers 3 through 6, starting with the letter first and alternating each letter with its matching number.",
+            "timestamp": [
+                0.098,
+                9.982
+            ]
+        },
+        {
+            "index": 2,
+            "text": "Hold on, I missed one part. What item came immediately before the most recently completed sequence item.",
+            "timestamp": [
+                14.982,
+                21.346
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

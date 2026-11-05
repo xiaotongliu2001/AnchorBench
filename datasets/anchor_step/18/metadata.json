@@ -1,0 +1,24 @@
+{
+    "text": "Compare four healthy breakfasts in order: First, oats and fruit. Second, eggs and whole-grain toast. Third, yogurt and nuts. Fourth, beans and vegetables. Explain the main nutritional feature of each. Which breakfast had you completely finished explaining just before you stopped?",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Compare four healthy breakfasts in order: First, oats and fruit. Second, eggs and whole-grain toast. Third, yogurt and nuts. Fourth, beans and vegetables. Explain the main nutritional feature of each.",
+            "timestamp": [
+                0.002,
+                14.654
+            ]
+        },
+        {
+            "index": 2,
+            "text": "Which breakfast had you completely finished explaining just before you stopped?",
+            "timestamp": [
+                19.654,
+                23.971
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

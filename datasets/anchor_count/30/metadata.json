@@ -1,0 +1,24 @@
+{
+    "text": "Please say the powers of two in ascending order from two to eight thousand one hundred ninety-two, meaning two to the first power through two to the thirteenth power. Hold on, just to confirm our spot, please continue from the correct next value.",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Please say the powers of two in ascending order from two to eight thousand one hundred ninety-two, meaning two to the first power through two to the thirteenth power.",
+            "timestamp": [
+                0.034,
+                9.598
+            ]
+        },
+        {
+            "index": 2,
+            "text": "Hold on, just to confirm our spot, please continue from the correct next value.",
+            "timestamp": [
+                14.598,
+                19.074
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

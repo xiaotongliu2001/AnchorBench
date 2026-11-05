@@ -1,0 +1,24 @@
+{
+    "text": "Explain a family reading plan in four parts: First, choose the age range. Second, select different kinds of books. Third, schedule weekly reading time. Fourth, record reflections. Explain the parts continuously. Which part of the reading plan were you explaining when you stopped?",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Explain a family reading plan in four parts: First, choose the age range. Second, select different kinds of books. Third, schedule weekly reading time. Fourth, record reflections. Explain the parts continuously.",
+            "timestamp": [
+                0.066,
+                13.406
+            ]
+        },
+        {
+            "index": 2,
+            "text": "Which part of the reading plan were you explaining when you stopped?",
+            "timestamp": [
+                18.406,
+                21.794
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

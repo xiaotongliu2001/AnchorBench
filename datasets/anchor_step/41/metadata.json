@@ -1,0 +1,24 @@
+{
+    "text": "Explain setting up a home router in four steps: First, connect the modem and router. Second, change the administrator password. Third, create a guest network. Fourth, update the firmware. Which numbered sections had you completely explained before you stopped?",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Explain setting up a home router in four steps: First, connect the modem and router. Second, change the administrator password. Third, create a guest network. Fourth, update the firmware.",
+            "timestamp": [
+                0.098,
+                11.102
+            ]
+        },
+        {
+            "index": 2,
+            "text": "Which numbered sections had you completely explained before you stopped?",
+            "timestamp": [
+                16.102,
+                19.806
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

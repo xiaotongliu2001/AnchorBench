@@ -1,0 +1,24 @@
+{
+    "text": "Please say the QWERTY keyboard top row letters from O through W, going right to left. Hold on to confirm my spot. Please repeat the most recently completed sequence item.",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Please say the QWERTY keyboard top row letters from O through W, going right to left.",
+            "timestamp": [
+                0.034,
+                4.798
+            ]
+        },
+        {
+            "index": 2,
+            "text": "Hold on to confirm my spot. Please repeat the most recently completed sequence item.",
+            "timestamp": [
+                9.798,
+                14.338
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

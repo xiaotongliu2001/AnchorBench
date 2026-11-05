@@ -1,0 +1,24 @@
+{
+    "text": "Please say the letter name musical notes ascending from C through B, using each note in order once. Wait, I missed one of the notes. Can you continue from the correct spot?",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Please say the letter name musical notes ascending from C through B, using each note in order once.",
+            "timestamp": [
+                0.066,
+                6.27
+            ]
+        },
+        {
+            "index": 2,
+            "text": "Wait, I missed one of the notes. Can you continue from the correct spot?",
+            "timestamp": [
+                11.27,
+                16.482
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

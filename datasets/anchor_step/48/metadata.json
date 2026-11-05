@@ -1,0 +1,24 @@
+{
+    "text": "Explain how a lunar eclipse unfolds in four stages: First, the Moon enters the penumbra. Second, it moves into the umbra. Third, the shadowed phase reaches its maximum. Fourth, the Moon moves out again. Which numbered section came immediately before the one you were explaining when you stopped?",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Explain how a lunar eclipse unfolds in four stages: First, the Moon enters the penumbra. Second, it moves into the umbra. Third, the shadowed phase reaches its maximum. Fourth, the Moon moves out again.",
+            "timestamp": [
+                0.066,
+                13.31
+            ]
+        },
+        {
+            "index": 2,
+            "text": "Which numbered section came immediately before the one you were explaining when you stopped?",
+            "timestamp": [
+                18.31,
+                22.85
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

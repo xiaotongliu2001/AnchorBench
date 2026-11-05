@@ -1,0 +1,24 @@
+{
+    "text": "Walk me through building a grant budget in five parts: First, list staff time. Second, add materials and equipment. Third, separate direct and indirect costs. Fourth, check the funding rules. Fifth, compare the total with the limit. In the order you just gave, which section comes after the one you were explaining when you stopped?",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Walk me through building a grant budget in five parts: First, list staff time. Second, add materials and equipment. Third, separate direct and indirect costs. Fourth, check the funding rules. Fifth, compare the total with the limit.",
+            "timestamp": [
+                0.002,
+                13.918
+            ]
+        },
+        {
+            "index": 2,
+            "text": "In the order you just gave, which section comes after the one you were explaining when you stopped?",
+            "timestamp": [
+                18.918,
+                23.98
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

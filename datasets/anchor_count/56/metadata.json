@@ -1,0 +1,24 @@
+{
+    "text": "Please say the eight principal compass directions clockwise starting with east, going through each direction once without repeating east. Hold on, I lost my place. What item came immediately before the most recently completed sequence item?",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Please say the eight principal compass directions clockwise starting with east, going through each direction once without repeating east.",
+            "timestamp": [
+                0.13,
+                8.478
+            ]
+        },
+        {
+            "index": 2,
+            "text": "Hold on, I lost my place. What item came immediately before the most recently completed sequence item?",
+            "timestamp": [
+                13.478,
+                21.058
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

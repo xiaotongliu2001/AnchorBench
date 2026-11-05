@@ -1,0 +1,24 @@
+{
+    "text": "Please read the QWERTY top row letters from E through P going left to right. Wait, that was a bit fast. Can you continue from the correct spot?",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Please read the QWERTY top row letters from E through P going left to right.",
+            "timestamp": [
+                0.034,
+                3.806
+            ]
+        },
+        {
+            "index": 2,
+            "text": "Wait, that was a bit fast. Can you continue from the correct spot?",
+            "timestamp": [
+                8.806,
+                12.45
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

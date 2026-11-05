@@ -1,0 +1,24 @@
+{
+    "text": "Please say the hexadecimal digits in descending order from F to 0, using letter names for A through F and number words for 0 through 9. Hold on, I want to confirm our spot. What has been covered so far?",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Please say the hexadecimal digits in descending order from F to 0, using letter names for A through F and number words for 0 through 9.",
+            "timestamp": [
+                0.13,
+                9.534
+            ]
+        },
+        {
+            "index": 2,
+            "text": "Hold on, I want to confirm our spot. What has been covered so far?",
+            "timestamp": [
+                14.534,
+                19.394
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

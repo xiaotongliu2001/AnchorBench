@@ -1,0 +1,24 @@
+{
+    "text": "Tell me how to pack for a two-day train trip in four steps: First, check the weather and luggage limit. Second, pack clothes and medicine. Third, keep documents and chargers accessible. Fourth, leave room for purchases. Which numbered item were you explaining when you stopped?",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Tell me how to pack for a two-day train trip in four steps: First, check the weather and luggage limit. Second, pack clothes and medicine. Third, keep documents and chargers accessible. Fourth, leave room for purchases.",
+            "timestamp": [
+                0.066,
+                12.702
+            ]
+        },
+        {
+            "index": 2,
+            "text": "Which numbered item were you explaining when you stopped?",
+            "timestamp": [
+                17.702,
+                20.562
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

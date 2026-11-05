@@ -1,0 +1,24 @@
+{
+    "text": "Please say an interleave sequence starting with the number using numbers 2 through 11 and letters B through K, alternating number, then letter. Hold on. What have you covered so far?",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Please say an interleave sequence starting with the number using numbers 2 through 11 and letters B through K, alternating number, then letter.",
+            "timestamp": [
+                0.002,
+                8.062
+            ]
+        },
+        {
+            "index": 2,
+            "text": "Hold on. What have you covered so far?",
+            "timestamp": [
+                13.062,
+                15.362
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

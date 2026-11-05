@@ -1,0 +1,24 @@
+{
+    "text": "Please explain a structured job interview in five parts: First, ask the same core questions. Second, request a concrete example. Third, note evidence. Fourth, compare the answers against the criteria. Fifth, explain the next step. What was the main content of the section you were explaining when you stopped?",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Please explain a structured job interview in five parts: First, ask the same core questions. Second, request a concrete example. Third, note evidence. Fourth, compare the answers against the criteria. Fifth, explain the next step.",
+            "timestamp": [
+                0.034,
+                16.862
+            ]
+        },
+        {
+            "index": 2,
+            "text": "What was the main content of the section you were explaining when you stopped?",
+            "timestamp": [
+                21.862,
+                25.995
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}

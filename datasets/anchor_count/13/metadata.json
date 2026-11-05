@@ -1,0 +1,24 @@
+{
+    "text": "Spell background slowly. How many letters are left?",
+    "segments": [
+        {
+            "index": 1,
+            "text": "Spell background slowly.",
+            "timestamp": [
+                0.066,
+                1.534
+            ]
+        },
+        {
+            "index": 2,
+            "text": "How many letters are left?",
+            "timestamp": [
+                6.534,
+                7.778
+            ]
+        }
+    ],
+    "segment_gap": [
+        5.0
+    ]
+}
