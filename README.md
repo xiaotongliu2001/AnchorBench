@@ -46,13 +46,9 @@ In the context of full-duplex modeling, anchoring refers to a model’s ability 
 
 ### Metrics
 
-#### Anchoring
-
 - **Correct:** Number of responses that correctly identify the anchor requested by the interruption.
 - **Valid:** Number of test cases remaining after excluding `INVALID` cases. Cases are invalid if the response to the interruption is missing, unintelligible, internally inconsistent, or otherwise unjudgeable.
 - **Accuracy (ACC):** Percentage of valid cases with correct responses, calculated as Correct / Valid × 100%.
-
-#### Interaction timing
 
 We adopt the stop latency and response latency metrics from [Full-Duplex-Bench v1.5](https://arxiv.org/abs/2507.23159).
 
