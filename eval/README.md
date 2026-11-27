@@ -1,4 +1,4 @@
-# AnchorSpeech-test Evaluation
+# AnchorBench Evaluation
 
 This directory contains evaluation scripts for AnchorSpeech-test.
 
