@@ -1,0 +1,24 @@
+{
+  "text": "Please say the powers of two in descending order by value, starting at two to the sixteenth, sixty-five thousand five hundred thirty-six, and ending at two to the fourth, sixteen. Hold on, to confirm my place. How many are left?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Please say the powers of two in descending order by value, starting at two to the sixteenth, sixty-five thousand five hundred thirty-six, and ending at two to the fourth, sixteen.",
+      "timestamp": [
+        0.0,
+        11.796
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Hold on, to confirm my place. How many are left?",
+      "timestamp": [
+        16.796,
+        20.511
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

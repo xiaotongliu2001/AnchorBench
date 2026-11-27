@@ -1,0 +1,24 @@
+{
+  "text": "Explain recovering a draft email in five numbered parts, in order: First, check the drafts folder. Second, search by recipient. Third, inspect another signed-in device. Fourth, restore the latest draft. Fifth, send only after review. Explain the purpose of each part. Which numbered item had you completely explained before you stopped?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Explain recovering a draft email in five numbered parts, in order: First, check the drafts folder. Second, search by recipient. Third, inspect another signed-in device. Fourth, restore the latest draft. Fifth, send only after review. Explain the purpose of each part.",
+      "timestamp": [
+        0.0,
+        19.691
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Which numbered item had you completely explained before you stopped?",
+      "timestamp": [
+        24.691,
+        28.777
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

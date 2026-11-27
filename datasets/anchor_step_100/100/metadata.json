@@ -1,0 +1,24 @@
+{
+  "text": "Explain checking a garden hose leak in five numbered parts, in order: First, turn off the tap. Second, find the leaking joint. Third, inspect its washer. Fourth, tighten or replace the connector. Fifth, turn water on and retest. Explain the purpose of each part. Which numbered items had you completely explained before you stopped?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Explain checking a garden hose leak in five numbered parts, in order: First, turn off the tap. Second, find the leaking joint. Third, inspect its washer. Fourth, tighten or replace the connector. Fifth, turn water on and retest. Explain the purpose of each part.",
+      "timestamp": [
+        0.0,
+        18.855
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Which numbered items had you completely explained before you stopped?",
+      "timestamp": [
+        23.855,
+        28.22
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

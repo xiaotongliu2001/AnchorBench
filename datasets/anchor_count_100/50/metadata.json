@@ -1,0 +1,24 @@
+{
+  "text": "Please alternate the letters C through J with the numbers 3 through 10, starting with the letter C first, and then the matching number 3. Hang on. I lost my place. How far did you get?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Please alternate the letters C through J with the numbers 3 through 10, starting with the letter C first, and then the matching number 3.",
+      "timestamp": [
+        0.0,
+        8.731
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Hang on. I lost my place. How far did you get?",
+      "timestamp": [
+        13.731,
+        17.26
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

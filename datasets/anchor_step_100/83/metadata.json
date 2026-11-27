@@ -1,0 +1,24 @@
+{
+  "text": "Explain making a study revision schedule in five numbered parts, in order: First, list exam topics. Second, rank weak areas. Third, assign short study blocks. Fourth, include practice questions. Fifth, review progress weekly. Explain the purpose of each part. Which numbered item came immediately before the item you were explaining when you stopped?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Explain making a study revision schedule in five numbered parts, in order: First, list exam topics. Second, rank weak areas. Third, assign short study blocks. Fourth, include practice questions. Fifth, review progress weekly. Explain the purpose of each part.",
+      "timestamp": [
+        0.0,
+        20.805
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Which numbered item came immediately before the item you were explaining when you stopped?",
+      "timestamp": [
+        25.805,
+        31.146
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

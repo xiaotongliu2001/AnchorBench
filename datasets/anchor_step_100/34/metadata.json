@@ -1,0 +1,24 @@
+{
+  "text": "Tell me how to start a small compost bin in five parts: First, choose a ventilated spot. Second, add green and brown material. Third, keep it slightly damp. Fourth, turn the pile. Fifth, remove the finished compost. Which numbered step came immediately before the one you were explaining when you stopped?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Tell me how to start a small compost bin in five parts: First, choose a ventilated spot. Second, add green and brown material. Third, keep it slightly damp. Fourth, turn the pile. Fifth, remove the finished compost.",
+      "timestamp": [
+        0.0,
+        15.372
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Which numbered step came immediately before the one you were explaining when you stopped?",
+      "timestamp": [
+        20.372,
+        25.294
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

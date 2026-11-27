@@ -1,0 +1,24 @@
+{
+  "text": "Explain four ideas about earthquake waves: the source, primary waves, secondary waves, and surface waves. In the order you just gave, which section comes after the one you were explaining when you stopped?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Explain four ideas about earthquake waves: the source, primary waves, secondary waves, and surface waves.",
+      "timestamp": [
+        0.0,
+        7.477
+      ]
+    },
+    {
+      "index": 2,
+      "text": "In the order you just gave, which section comes after the one you were explaining when you stopped?",
+      "timestamp": [
+        12.477,
+        18.096
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

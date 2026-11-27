@@ -1,0 +1,24 @@
+{
+  "text": "Explain checking a dripping showerhead in five numbered parts, in order: First, turn off the water. Second, inspect the washer. Third, remove mineral buildup. Fourth, reassemble the head. Fifth, test for drips. Explain the purpose of each part. Which numbered item had you completely explained before you stopped?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Explain checking a dripping showerhead in five numbered parts, in order: First, turn off the water. Second, inspect the washer. Third, remove mineral buildup. Fourth, reassemble the head. Fifth, test for drips. Explain the purpose of each part.",
+      "timestamp": [
+        0.0,
+        16.579
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Which numbered item had you completely explained before you stopped?",
+      "timestamp": [
+        21.579,
+        25.666
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

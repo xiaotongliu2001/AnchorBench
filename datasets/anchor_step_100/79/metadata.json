@@ -1,0 +1,24 @@
+{
+  "text": "Explain how a compost pile changes food scraps in five numbered parts, in order: First, add fruit and vegetable scraps. Second, mix in dry leaves. Third, keep the pile damp. Fourth, turn it for air. Fifth, use mature compost. Explain the purpose of each part. Which numbered item had you completely explained before you stopped?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Explain how a compost pile changes food scraps in five numbered parts, in order: First, add fruit and vegetable scraps. Second, mix in dry leaves. Third, keep the pile damp. Fourth, turn it for air. Fifth, use mature compost. Explain the purpose of each part.",
+      "timestamp": [
+        0.0,
+        18.53
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Which numbered item had you completely explained before you stopped?",
+      "timestamp": [
+        23.53,
+        27.57
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

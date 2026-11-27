@@ -1,0 +1,24 @@
+{
+  "text": "Count by threes from three through sixty. Which multiple had you reached?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Count by threes from three through sixty.",
+      "timestamp": [
+        0.0,
+        2.972
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Which multiple had you reached?",
+      "timestamp": [
+        7.972,
+        9.83
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

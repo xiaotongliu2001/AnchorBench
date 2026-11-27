@@ -1,0 +1,24 @@
+{
+  "text": "Explain how an airport baggage tag works in five numbered parts, in order: First, attach a route label. Second, scan the bag at check-in. Third, sort it to the correct flight. Fourth, load it on the aircraft. Fifth, scan it at arrival. Explain the purpose of each part. Which numbered item were you explaining when you stopped?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Explain how an airport baggage tag works in five numbered parts, in order: First, attach a route label. Second, scan the bag at check-in. Third, sort it to the correct flight. Fourth, load it on the aircraft. Fifth, scan it at arrival. Explain the purpose of each part.",
+      "timestamp": [
+        0.0,
+        20.666
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Which numbered item were you explaining when you stopped?",
+      "timestamp": [
+        25.666,
+        28.917
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

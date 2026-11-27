@@ -1,0 +1,24 @@
+{
+  "text": "Please say the powers of two in ascending order from two to the second power, four, through two to the fourteenth power, sixteen thousand three hundred eighty four. Hold on, my kettle got loud. Which item were you on?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Please say the powers of two in ascending order from two to the second power, four, through two to the fourteenth power, sixteen thousand three hundred eighty four.",
+      "timestamp": [
+        0.0,
+        10.17
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Hold on, my kettle got loud. Which item were you on?",
+      "timestamp": [
+        15.17,
+        18.932
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

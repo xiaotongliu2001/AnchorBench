@@ -1,0 +1,24 @@
+{
+  "text": "Explain how an online order is returned in five numbered parts, in order: First, request a return label. Second, pack the item securely. Third, hand it to the carrier. Fourth, track delivery to the seller. Fifth, confirm the refund. Explain the purpose of each part. Which numbered item were you explaining when you stopped?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Explain how an online order is returned in five numbered parts, in order: First, request a return label. Second, pack the item securely. Third, hand it to the carrier. Fourth, track delivery to the seller. Fifth, confirm the refund. Explain the purpose of each part.",
+      "timestamp": [
+        0.0,
+        18.576
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Which numbered item were you explaining when you stopped?",
+      "timestamp": [
+        23.576,
+        26.734
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

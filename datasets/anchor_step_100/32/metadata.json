@@ -1,0 +1,24 @@
+{
+  "text": "Walk me through making pizza dough in four stages: First, weigh the ingredients. Second, mix until no dry flour remains. Third, knead until smooth. Fourth, let it rest before shaping. In the order you just gave, which step comes after the one you were explaining when you stopped?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Walk me through making pizza dough in four stages: First, weigh the ingredients. Second, mix until no dry flour remains. Third, knead until smooth. Fourth, let it rest before shaping.",
+      "timestamp": [
+        0.0,
+        14.582
+      ]
+    },
+    {
+      "index": 2,
+      "text": "In the order you just gave, which step comes after the one you were explaining when you stopped?",
+      "timestamp": [
+        19.582,
+        25.062
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

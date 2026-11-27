@@ -1,0 +1,24 @@
+{
+  "text": "Explain how to set up a monthly household budget: First, record take-home income. Second, separate fixed and flexible costs. Third, reserve money for emergencies. Fourth, compare the plan with actual spending. Fifth, adjust one category. Which numbered item had you completely finished before you stopped?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Explain how to set up a monthly household budget: First, record take-home income. Second, separate fixed and flexible costs. Third, reserve money for emergencies. Fourth, compare the plan with actual spending. Fifth, adjust one category.",
+      "timestamp": [
+        0.0,
+        17.601
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Which numbered item had you completely finished before you stopped?",
+      "timestamp": [
+        22.601,
+        26.688
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

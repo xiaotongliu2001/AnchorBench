@@ -1,0 +1,24 @@
+{
+  "text": "Please say an interleaved sequence using letters A through D and numbers 1 through 4, with the letter first each time. Hold on, before you continue, which item were you on?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Please say an interleaved sequence using letters A through D and numbers 1 through 4, with the letter first each time.",
+      "timestamp": [
+        0.0,
+        8.313
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Hold on, before you continue, which item were you on?",
+      "timestamp": [
+        13.313,
+        17.074
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

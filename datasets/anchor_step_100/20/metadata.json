@@ -1,0 +1,24 @@
+{
+  "text": "Explain a camping equipment list in four groups: First, sleeping gear. Second, cooking gear. Third, lighting. Fourth, first-aid supplies. State the use of each group. What was the main content of the numbered item you were explaining when you stopped?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Explain a camping equipment list in four groups: First, sleeping gear. Second, cooking gear. Third, lighting. Fourth, first-aid supplies. State the use of each group.",
+      "timestamp": [
+        0.0,
+        12.817
+      ]
+    },
+    {
+      "index": 2,
+      "text": "What was the main content of the numbered item you were explaining when you stopped?",
+      "timestamp": [
+        17.817,
+        22.508
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

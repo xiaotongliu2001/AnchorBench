@@ -1,0 +1,24 @@
+{
+  "text": "Explain a four-room museum tour: First, begin with the map and time period. Second, show everyday tools. Third, compare two communities. Fourth, end with a question for visitors. Which numbered items had you completely explained before you stopped?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Explain a four-room museum tour: First, begin with the map and time period. Second, show everyday tools. Third, compare two communities. Fourth, end with a question for visitors.",
+      "timestamp": [
+        0.0,
+        13.143
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Which numbered items had you completely explained before you stopped?",
+      "timestamp": [
+        18.142,
+        22.229
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

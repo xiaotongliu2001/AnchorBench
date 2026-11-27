@@ -1,0 +1,24 @@
+{
+  "text": "Name the days from Wednesday through Tuesday, moving forward through one full week. Which day were you on?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Name the days from Wednesday through Tuesday, moving forward through one full week.",
+      "timestamp": [
+        0.0,
+        5.062
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Which day were you on?",
+      "timestamp": [
+        10.062,
+        11.687
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "text": "Please lay out a two-week study plan in six parts: First, list the topics. Second, estimate the effort. Third, schedule difficult material first. Fourth, mix review with practice. Fifth, leave a catch-up day. Sixth, do a final recall session. Which numbered item had you completely explained before you stopped?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Please lay out a two-week study plan in six parts: First, list the topics. Second, estimate the effort. Third, schedule difficult material first. Fourth, mix review with practice. Fifth, leave a catch-up day. Sixth, do a final recall session.",
+      "timestamp": [
+        0.0,
+        17.647
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Which numbered item had you completely explained before you stopped?",
+      "timestamp": [
+        22.647,
+        26.734
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

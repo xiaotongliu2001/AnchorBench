@@ -1,0 +1,24 @@
+{
+  "text": "Please explain how to clean a survey dataset: First, check missing or impossible values. Second, standardize dates. Third, remove duplicate response IDs. Fourth, record each change. Fifth, review the cleaned data. Which numbered item were you explaining when you stopped?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Please explain how to clean a survey dataset: First, check missing or impossible values. Second, standardize dates. Third, remove duplicate response IDs. Fourth, record each change. Fifth, review the cleaned data.",
+      "timestamp": [
+        0.0,
+        15.65
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Which numbered item were you explaining when you stopped?",
+      "timestamp": [
+        20.65,
+        23.576
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

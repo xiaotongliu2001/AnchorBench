@@ -1,0 +1,24 @@
+{
+  "text": "Describe making pour-over coffee in five steps: First, wet the filter. Second, add the grounds. Third, pour a small bloom. Fourth, add the remaining water slowly. Fifth, let it drain before serving. Which numbered item were you explaining when you stopped?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Describe making pour-over coffee in five steps: First, wet the filter. Second, add the grounds. Third, pour a small bloom. Fourth, add the remaining water slowly. Fifth, let it drain before serving.",
+      "timestamp": [
+        0.0,
+        14.396
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Which numbered item were you explaining when you stopped?",
+      "timestamp": [
+        19.396,
+        22.601
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

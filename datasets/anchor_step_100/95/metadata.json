@@ -1,0 +1,24 @@
+{
+  "text": "Explain how a map scale works in five numbered parts, in order: First, identify the scale ratio. Second, measure a distance on the map. Third, convert to real distance. Fourth, account for route bends. Fifth, check the units. Explain the purpose of each part. Which numbered items had you completely explained before you stopped?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Explain how a map scale works in five numbered parts, in order: First, identify the scale ratio. Second, measure a distance on the map. Third, convert to real distance. Fourth, account for route bends. Fifth, check the units. Explain the purpose of each part.",
+      "timestamp": [
+        0.0,
+        19.133
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Which numbered items had you completely explained before you stopped?",
+      "timestamp": [
+        24.133,
+        28.359
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

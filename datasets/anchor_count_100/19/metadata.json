@@ -1,0 +1,24 @@
+{
+  "text": "Please say the hexadecimal digits in ascending order from 2 through B, speaking 0 through 9 as number words, and A through F as letter names. Wait, before you continue, what item came immediately before the most recently completed sequence item?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Please say the hexadecimal digits in ascending order from 2 through B, speaking 0 through 9 as number words, and A through F as letter names.",
+      "timestamp": [
+        0.0,
+        10.356
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Wait, before you continue, what item came immediately before the most recently completed sequence item?",
+      "timestamp": [
+        15.356,
+        22.322
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

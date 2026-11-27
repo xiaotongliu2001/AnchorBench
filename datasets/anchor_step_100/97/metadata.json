@@ -1,0 +1,24 @@
+{
+  "text": "Explain making a simple travel budget in five numbered parts, in order: First, estimate transport. Second, price lodging. Third, allow for meals. Fourth, reserve emergency funds. Fifth, compare spending to the plan. Explain the purpose of each part. Which numbered items had you completely explained before you stopped?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Explain making a simple travel budget in five numbered parts, in order: First, estimate transport. Second, price lodging. Third, allow for meals. Fourth, reserve emergency funds. Fifth, compare spending to the plan. Explain the purpose of each part.",
+      "timestamp": [
+        0.0,
+        19.505
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Which numbered items had you completely explained before you stopped?",
+      "timestamp": [
+        24.505,
+        28.592
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

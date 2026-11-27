@@ -1,0 +1,24 @@
+{
+  "text": "Please say the powers of two in descending order from two to the tenth, one thousand twenty-four, down through two to the first, two. Hold on, what item came immediately before the most recently completed sequence item?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Please say the powers of two in descending order from two to the tenth, one thousand twenty-four, down through two to the first, two.",
+      "timestamp": [
+        0.0,
+        9.056
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Hold on, what item came immediately before the most recently completed sequence item?",
+      "timestamp": [
+        14.056,
+        19.443
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

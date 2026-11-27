@@ -1,0 +1,24 @@
+{
+  "text": "Explain how a library catalog search works in five numbered parts, in order: First, enter a title or author. Second, match catalog records. Third, filter by branch. Fourth, check availability. Fifth, note the shelf location. Explain the purpose of each part. Which numbered item had you completely explained before you stopped?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Explain how a library catalog search works in five numbered parts, in order: First, enter a title or author. Second, match catalog records. Third, filter by branch. Fourth, check availability. Fifth, note the shelf location. Explain the purpose of each part.",
+      "timestamp": [
+        0.0,
+        19.273
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Which numbered item had you completely explained before you stopped?",
+      "timestamp": [
+        24.273,
+        28.127
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

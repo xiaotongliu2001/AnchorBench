@@ -1,0 +1,24 @@
+{
+  "text": "Count by fives up to one hundred. What number comes next?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Count by fives up to one hundred.",
+      "timestamp": [
+        0.0,
+        2.461
+      ]
+    },
+    {
+      "index": 2,
+      "text": "What number comes next?",
+      "timestamp": [
+        7.461,
+        9.551
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

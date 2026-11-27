@@ -1,0 +1,24 @@
+{
+  "text": "Explain four points about tides: First, the Moon's gravity. Second, bulges in the ocean. Third, tidal changes as Earth rotates. Fourth, the effect of the coastline. What main force or phenomenon was involved in the part you were explaining when you stopped?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Explain four points about tides: First, the Moon's gravity. Second, bulges in the ocean. Third, tidal changes as Earth rotates. Fourth, the effect of the coastline.",
+      "timestamp": [
+        0.0,
+        12.121
+      ]
+    },
+    {
+      "index": 2,
+      "text": "What main force or phenomenon was involved in the part you were explaining when you stopped?",
+      "timestamp": [
+        17.121,
+        22.601
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "text": "Say the ordinal numbers from eleventh through thirtieth in order. Which ordinal had you reached?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Say the ordinal numbers from eleventh through thirtieth in order.",
+      "timestamp": [
+        0.0,
+        4.18
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Which ordinal had you reached?",
+      "timestamp": [
+        9.18,
+        11.13
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

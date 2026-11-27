@@ -1,0 +1,24 @@
+{
+  "text": "Please say the powers of two in ascending order from two to the zero through two to the ninth. Hold on, just to confirm my place. Which item were you on?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Please say the powers of two in ascending order from two to the zero through two to the ninth.",
+      "timestamp": [
+        0.0,
+        5.341
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Hold on, just to confirm my place. Which item were you on?",
+      "timestamp": [
+        10.341,
+        14.52
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

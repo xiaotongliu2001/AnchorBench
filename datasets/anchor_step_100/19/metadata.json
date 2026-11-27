@@ -1,0 +1,24 @@
+{
+  "text": "Explain five things to prepare before a project meeting: First, define the goal. Second, organize the data. Third, list decision questions. Fourth, invite relevant people. Fifth, prepare a notes template. Which items had you completely explained before you stopped?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Explain five things to prepare before a project meeting: First, define the goal. Second, organize the data. Third, list decision questions. Fourth, invite relevant people. Fifth, prepare a notes template.",
+      "timestamp": [
+        0.0,
+        14.675
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Which items had you completely explained before you stopped?",
+      "timestamp": [
+        19.675,
+        23.437
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

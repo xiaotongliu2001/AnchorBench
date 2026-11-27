@@ -1,0 +1,24 @@
+{
+  "text": "List the months from January through December What month were you on?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "List the months from January through December",
+      "timestamp": [
+        0.0,
+        3.065
+      ]
+    },
+    {
+      "index": 2,
+      "text": "What month were you on?",
+      "timestamp": [
+        8.065,
+        9.691
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

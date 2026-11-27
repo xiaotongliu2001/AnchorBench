@@ -1,0 +1,24 @@
+{
+  "text": "Explain photosynthesis in four sections: light capture, water use, carbon dioxide use, and sugar production. Which numbered item were you explaining when you stopped?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Explain photosynthesis in four sections: light capture, water use, carbon dioxide use, and sugar production.",
+      "timestamp": [
+        0.0,
+        8.591
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Which numbered item were you explaining when you stopped?",
+      "timestamp": [
+        13.591,
+        16.703
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

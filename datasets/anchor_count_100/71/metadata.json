@@ -1,0 +1,24 @@
+{
+  "text": "Please recite the Greek alphabet letters in order from alpha through kappa. Hold on, which item were you on?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Please recite the Greek alphabet letters in order from alpha through kappa.",
+      "timestamp": [
+        0.0,
+        4.783
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Hold on, which item were you on?",
+      "timestamp": [
+        9.783,
+        12.012
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

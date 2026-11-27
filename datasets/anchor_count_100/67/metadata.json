@@ -1,0 +1,24 @@
+{
+  "text": "Please recite the Greek alphabet letters in order from Eta through omega. Wait, I missed part of that. What has been covered so far?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Please recite the Greek alphabet letters in order from Eta through omega.",
+      "timestamp": [
+        0.0,
+        4.69
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Wait, I missed part of that. What has been covered so far?",
+      "timestamp": [
+        9.69,
+        13.824
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

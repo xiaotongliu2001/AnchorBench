@@ -1,0 +1,24 @@
+{
+  "text": "Please say an interleaved sequence using numbers 3 through 8 and letters C through H, starting with the number and alternating one number, then one letter. Wait, I lost my place. What is the first unspoken sequence item?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Please say an interleaved sequence using numbers 3 through 8 and letters C through H, starting with the number and alternating one number, then one letter.",
+      "timestamp": [
+        0.0,
+        9.938
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Wait, I lost my place. What is the first unspoken sequence item?",
+      "timestamp": [
+        14.938,
+        20.743
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

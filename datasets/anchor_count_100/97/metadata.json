@@ -1,0 +1,24 @@
+{
+  "text": "Spell lantern, one letter at a time. Which letter did you last say?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Spell lantern, one letter at a time.",
+      "timestamp": [
+        0.0,
+        2.786
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Which letter did you last say?",
+      "timestamp": [
+        7.786,
+        9.737
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

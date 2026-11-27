@@ -1,0 +1,24 @@
+{
+  "text": "Count from eleven to thirty-five, saying every integer in order. What number had you reached?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Count from eleven to thirty-five, saying every integer in order.",
+      "timestamp": [
+        0.0,
+        4.087
+      ]
+    },
+    {
+      "index": 2,
+      "text": "What number had you reached?",
+      "timestamp": [
+        9.087,
+        10.805
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

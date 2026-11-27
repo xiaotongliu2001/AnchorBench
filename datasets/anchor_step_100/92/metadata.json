@@ -1,0 +1,24 @@
+{
+  "text": "Explain fixing a squeaking door hinge in five numbered parts, in order: First, support the door. Second, locate the noisy hinge. Third, clean the hinge pin. Fourth, apply suitable lubricant. Fifth, test the swing. Explain the purpose of each part. Which numbered item came immediately before the item you were explaining when you stopped?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Explain fixing a squeaking door hinge in five numbered parts, in order: First, support the door. Second, locate the noisy hinge. Third, clean the hinge pin. Fourth, apply suitable lubricant. Fifth, test the swing. Explain the purpose of each part.",
+      "timestamp": [
+        0.0,
+        18.39
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Which numbered item came immediately before the item you were explaining when you stopped?",
+      "timestamp": [
+        23.39,
+        28.638
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

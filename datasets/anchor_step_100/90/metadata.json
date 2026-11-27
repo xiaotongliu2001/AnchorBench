@@ -1,0 +1,24 @@
+{
+  "text": "Explain how a pond supports frogs in five numbered parts, in order: First, rain fills the pond. Second, plants provide shelter. Third, frogs lay eggs. Fourth, tadpoles feed and grow. Fifth, young frogs leave the water. Explain the purpose of each part. Which numbered item were you explaining when you stopped?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Explain how a pond supports frogs in five numbered parts, in order: First, rain fills the pond. Second, plants provide shelter. Third, frogs lay eggs. Fourth, tadpoles feed and grow. Fifth, young frogs leave the water. Explain the purpose of each part.",
+      "timestamp": [
+        0.0,
+        18.994
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Which numbered item were you explaining when you stopped?",
+      "timestamp": [
+        23.994,
+        27.198
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

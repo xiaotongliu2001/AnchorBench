@@ -1,0 +1,24 @@
+{
+  "text": "Explain planning a community film night in five numbered parts, in order: First, select a licensed film. Second, book a room and screen. Third, check sound and captions. Fourth, share the start time. Fifth, collect audience feedback. Explain the purpose of each part. Which numbered items had you completely explained before you stopped?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Explain planning a community film night in five numbered parts, in order: First, select a licensed film. Second, book a room and screen. Third, check sound and captions. Fourth, share the start time. Fifth, collect audience feedback. Explain the purpose of each part.",
+      "timestamp": [
+        0.0,
+        18.715
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Which numbered items had you completely explained before you stopped?",
+      "timestamp": [
+        23.715,
+        27.663
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

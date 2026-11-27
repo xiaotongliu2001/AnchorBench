@@ -1,0 +1,24 @@
+{
+  "text": "Please explain how to design a simple experiment in six parts: First, state the question. Second, choose the variable. Third, keep the comparison fair. Fourth, collect repeated measurements. Fifth, examine the results. Sixth, state the limitation. Which numbered item came immediately before the item you were explaining when you stopped?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Please explain how to design a simple experiment in six parts: First, state the question. Second, choose the variable. Third, keep the comparison fair. Fourth, collect repeated measurements. Fifth, examine the results. Sixth, state the limitation.",
+      "timestamp": [
+        0.0,
+        17.508
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Which numbered item came immediately before the item you were explaining when you stopped?",
+      "timestamp": [
+        22.508,
+        27.523
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

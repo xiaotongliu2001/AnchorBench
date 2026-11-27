@@ -1,0 +1,24 @@
+{
+  "text": "Please say the eight principal compass directions clockwise, starting at northwest, going through each direction once without repeating northwest. Hold on. I'm writing this down. Could you repeat the most recently completed direction?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Please say the eight principal compass directions clockwise, starting at northwest, going through each direction once without repeating northwest.",
+      "timestamp": [
+        0.0,
+        9.52
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Hold on. I'm writing this down. Could you repeat the most recently completed direction?",
+      "timestamp": [
+        14.52,
+        20.232
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

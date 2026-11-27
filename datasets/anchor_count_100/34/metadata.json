@@ -1,0 +1,24 @@
+{
+  "text": "Please say the powers of two from two to the sixteenth power, sixty-five thousand five hundred thirty-six, down to two to the first power, two, in descending order. Hold on. I missed part of that. Please repeat the most recently completed item.",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Please say the powers of two from two to the sixteenth power, sixty-five thousand five hundred thirty-six, down to two to the first power, two, in descending order.",
+      "timestamp": [
+        0.0,
+        10.588
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Hold on. I missed part of that. Please repeat the most recently completed item.",
+      "timestamp": [
+        15.588,
+        21.254
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

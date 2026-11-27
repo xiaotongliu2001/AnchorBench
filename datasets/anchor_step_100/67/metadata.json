@@ -1,0 +1,24 @@
+{
+  "text": "Explain planning a weekend walking tour in five numbered parts, in order: First, choose a starting point. Second, group nearby stops. Third, estimate walking times. Fourth, add a rest break. Fifth, share the route map. Explain the purpose of each part. Which numbered item came immediately before the item you were explaining when you stopped?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Explain planning a weekend walking tour in five numbered parts, in order: First, choose a starting point. Second, group nearby stops. Third, estimate walking times. Fourth, add a rest break. Fifth, share the route map. Explain the purpose of each part.",
+      "timestamp": [
+        0.0,
+        16.533
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Which numbered item came immediately before the item you were explaining when you stopped?",
+      "timestamp": [
+        21.533,
+        26.548
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

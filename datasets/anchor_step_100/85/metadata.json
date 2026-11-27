@@ -1,0 +1,24 @@
+{
+  "text": "Explain hosting a family photo archive day in five numbered parts, in order: First, gather printed photos. Second, sort them by decade. Third, ask relatives to identify people. Fourth, scan each image. Fifth, save labeled backups. Explain the purpose of each part. What was the main content of the numbered item you were explaining when you stopped?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Explain hosting a family photo archive day in five numbered parts, in order: First, gather printed photos. Second, sort them by decade. Third, ask relatives to identify people. Fourth, scan each image. Fifth, save labeled backups. Explain the purpose of each part.",
+      "timestamp": [
+        0.0,
+        20.062
+      ]
+    },
+    {
+      "index": 2,
+      "text": "What was the main content of the numbered item you were explaining when you stopped?",
+      "timestamp": [
+        25.062,
+        29.892
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

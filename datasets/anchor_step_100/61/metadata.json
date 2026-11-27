@@ -1,0 +1,24 @@
+{
+  "text": "Explain checking a bicycle before a short ride in five numbered parts, in order: First, inspect tire pressure. Second, test both brakes. Third, check the chain. Fourth, adjust the seat height. Fifth, take a slow test ride. Explain the purpose of each part. Which numbered item came immediately before the item you were explaining when you stopped?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Explain checking a bicycle before a short ride in five numbered parts, in order: First, inspect tire pressure. Second, test both brakes. Third, check the chain. Fourth, adjust the seat height. Fifth, take a slow test ride. Explain the purpose of each part.",
+      "timestamp": [
+        0.0,
+        17.461
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Which numbered item came immediately before the item you were explaining when you stopped?",
+      "timestamp": [
+        22.461,
+        27.338
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

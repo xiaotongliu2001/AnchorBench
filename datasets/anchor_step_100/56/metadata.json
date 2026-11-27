@@ -1,0 +1,24 @@
+{
+  "text": "Explain seawater freezing in four parts: First, the temperature falls. Second, salt affects the freezing point. Third, ice forms first at the surface. Fourth, the ice changes heat exchange. Which part were you explaining when you stopped?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Explain seawater freezing in four parts: First, the temperature falls. Second, salt affects the freezing point. Third, ice forms first at the surface. Fourth, the ice changes heat exchange.",
+      "timestamp": [
+        0.0,
+        14.35
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Which part were you explaining when you stopped?",
+      "timestamp": [
+        19.35,
+        22.09
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

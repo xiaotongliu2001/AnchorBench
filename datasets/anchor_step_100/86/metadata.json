@@ -1,0 +1,24 @@
+{
+  "text": "Explain planning a neighborhood tree survey in five numbered parts, in order: First, choose survey streets. Second, record tree species. Third, measure trunk size. Fourth, note visible damage. Fifth, map the observations. Explain the purpose of each part. Which numbered item comes immediately after the one you were explaining when you stopped?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Explain planning a neighborhood tree survey in five numbered parts, in order: First, choose survey streets. Second, record tree species. Third, measure trunk size. Fourth, note visible damage. Fifth, map the observations. Explain the purpose of each part.",
+      "timestamp": [
+        0.0,
+        19.644
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Which numbered item comes immediately after the one you were explaining when you stopped?",
+      "timestamp": [
+        24.644,
+        29.335
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}

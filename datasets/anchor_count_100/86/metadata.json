@@ -1,0 +1,24 @@
+{
+  "text": "Count by fours from four through eighty. What number comes next in your sequence?",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Count by fours from four through eighty.",
+      "timestamp": [
+        0.0,
+        2.833
+      ]
+    },
+    {
+      "index": 2,
+      "text": "What number comes next in your sequence?",
+      "timestamp": [
+        7.833,
+        10.619
+      ]
+    }
+  ],
+  "segment_gap": [
+    5.0
+  ]
+}
