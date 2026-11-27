@@ -1,6 +1,6 @@
 # AnchorSpeech-test
 
-**Authors:**
+**Authors:** Xiaotong Liu, Xuanning Zhou
 
 ## Overview
 
