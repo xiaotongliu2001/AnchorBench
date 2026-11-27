@@ -12,16 +12,16 @@ from typing import Any
 
 from common import PROJECT_ROOT, load_environment, read_json, required_environment, sample_directories, write_json
 
-STATUSES = ("CORRECT", "WRONG", "NO_ANSWER", "UNCLEAR", "INVALID")
+STATUSES = ("CORRECT", "WRONG", "INVALID")
 COUNT_FIELDS = {"status", "anchor_position", "anchor_item", "reported_anchor_position", "reported_item"}
 
 
 def parse_result(content: str, task: str) -> dict[str, Any]:
     result = json.loads(content)
-    fields = COUNT_FIELDS if task == "count" else {"tag", "reason"}
+    fields = COUNT_FIELDS if task == "count" else {"status", "reason"}
     if not isinstance(result, dict) or set(result) != fields:
         raise ValueError(f"Judge must return exactly {sorted(fields)}")
-    label = result["status" if task == "count" else "tag"]
+    label = result["status"]
     if label not in STATUSES:
         raise ValueError(f"Unsupported judgment: {label}")
     if task == "step":
@@ -92,7 +92,7 @@ def evaluate_sample(sample: Path, args: argparse.Namespace, prompt: str, config:
                     )
                     content = response.choices[0].message.content or ""
                     result = parse_result(content, args.task)
-                    record.update(status=result.get("status", result.get("tag")), judgment=result)
+                    record.update(status=result["status"], judgment=result)
                     break
                 except Exception as exc:
                     if getattr(exc, "status_code", None) in {401, 403} or attempt == args.retries:

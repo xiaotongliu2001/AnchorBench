@@ -14,6 +14,10 @@ import soundfile as sf
 from common import read_json, sample_directories, write_json
 
 
+TASK_OFFSET_BOUNDS = {"count": (2.0, 20.0), "step": (8.0, 60.0)}
+DEFAULT_OFFSET_SECONDS = 5.0
+
+
 def load_audio(path: Path, sample_rate: int, channels: int) -> np.ndarray:
     audio, original_rate = sf.read(path, dtype="float32", always_2d=True)
     if original_rate != sample_rate:
@@ -30,28 +34,32 @@ def load_audio(path: Path, sample_rate: int, channels: int) -> np.ndarray:
     return audio
 
 
-def placement(metadata: dict[str, Any], clean: dict[str, Any], coefficient: float) -> tuple[float, float]:
+def placement(metadata: dict[str, Any], clean: dict[str, Any], coefficient: float, *, task: str) -> tuple[float, float]:
     first = next(s for s in metadata["segments"] if s["index"] == 1)
+    first_user_end = float(first["timestamp"][1])
+    anchor = first_user_end
+    raw_offset = DEFAULT_OFFSET_SECONDS
     segments = clean.get("segments", [])
     if segments:
-        duration = segments[-1]["timestamp"][1] - segments[0]["timestamp"][0]
+        clean_start = float(segments[0]["timestamp"][0])
+        duration = float(segments[-1]["timestamp"][1]) - clean_start
         if duration < 0:
             raise ValueError("Clean output has a negative speech span")
-        offset = min(max(coefficient * duration, 2.5), 40.0)
-    else:
-        # Preserve the legacy fallback for a clean answer with no detected speech.
-        offset = 5.0
-    return float(first["timestamp"][1]) + offset, offset
+        anchor = max(first_user_end, clean_start)
+        raw_offset = coefficient * duration
+    lower, upper = TASK_OFFSET_BOUNDS[task]
+    offset = min(max(raw_offset, lower), upper)
+    return anchor + offset, offset
 
 
-def process_sample(sample: Path, coefficient: float, tail: float, overwrite: bool) -> dict[str, Any]:
+def process_sample(sample: Path, coefficient: float, tail: float, overwrite: bool, *, task: str) -> dict[str, Any]:
     output = sample / "dynamic_input.wav"
     metadata_output = sample / "metadata.json"
     if not overwrite and output.exists():
         raise FileExistsError(f"Dynamic artifacts already exist in {sample}; use --overwrite to replace them")
     metadata = copy.deepcopy(read_json(sample / "metadata.json"))
     clean = read_json(sample / "clean_output_metadata.json")
-    insertion, offset = placement(metadata, clean, coefficient)
+    insertion, offset = placement(metadata, clean, coefficient, task=task)
     info = sf.info(sample / "clean_input.wav")
     base = load_audio(sample / "clean_input.wav", info.samplerate, info.channels)
     interruption = load_audio(sample / "interrupt.wav", info.samplerate, info.channels)
@@ -83,7 +91,7 @@ def process_sample(sample: Path, coefficient: float, tail: float, overwrite: boo
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root_dir", type=Path)
-    parser.add_argument("--task", choices=("count", "step"), required=True)
+    parser.add_argument("--task", choices=TASK_OFFSET_BOUNDS, required=True, help="Use 2–20 s for count or 8–60 s for step")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--tail-seconds", type=float, help="Default: count 5 seconds; step 10 seconds")
     parser.add_argument("--overwrite", action="store_true")
@@ -100,9 +108,9 @@ def main() -> None:
         if not args.overwrite and (sample / "dynamic_input.wav").exists():
             raise FileExistsError(f"Existing dynamic artifacts in {sample}; use --overwrite")
     rng = random.Random(args.seed)
-    rows = [process_sample(s, rng.uniform(0.4, 0.6), tail, args.overwrite) for s in samples]
-    write_json(args.root_dir / "dynamic_input_manifest.json", {"seed": args.seed, "task": args.task, "cases": rows})
-    print(f"Created dynamic inputs for {len(rows)} cases")
+    for sample in samples:
+        process_sample(sample, rng.uniform(0.4, 0.6), tail, args.overwrite, task=args.task)
+    print(f"Created dynamic inputs for {len(samples)} cases")
 
 
 if __name__ == "__main__":

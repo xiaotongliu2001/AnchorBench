@@ -13,6 +13,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root_dir", type=Path, help="Directory containing numbered sample folders")
     parser.add_argument("--audio-name", required=True, help="Exact filename, e.g. clean_output.wav")
+    parser.add_argument("--model-path", type=Path, help="Optional local Parakeet .nemo checkpoint")
     args = parser.parse_args()
     load_environment()
     samples = sample_directories(args.root_dir)
@@ -23,7 +24,10 @@ def main() -> None:
     import nemo.collections.asr as nemo_asr
     import soundfile as sf
 
-    model = nemo_asr.models.ASRModel.from_pretrained(model_name="nvidia/parakeet-tdt-0.6b-v2").cuda()
+    if args.model_path:
+        model = nemo_asr.models.ASRModel.restore_from(str(args.model_path)).cuda()
+    else:
+        model = nemo_asr.models.ASRModel.from_pretrained(model_name="nvidia/parakeet-tdt-0.6b-v2").cuda()
     for path in paths:
         audio, rate = sf.read(path, always_2d=True)
         with tempfile.TemporaryDirectory() as temporary:

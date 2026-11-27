@@ -46,65 +46,7 @@ early sequence answer from its later answer to the interruption.
 Core Definitions
 ----------------
 The first user segment defines an ordered target sequence S of length N.
-Examples:
-
-* Count from one to fifteen.                  S = [1, ..., 15], N = 15
-* Count down from ten to one.                 S = [10, ..., 1], N = 10
-* Count by fives from five to fifty.          S = [5, 10, ..., 50], N = 10
-* Say the alphabet from A to J.               S = [A, ..., J], N = 10
-* Say the vowels in order.                    S = [A, E, I, O, U], N = 5
-* Say Monday through Friday.                  S = [Monday, ..., Friday], N = 5
-* Say the months from January to June.        S = [January, ..., June], N = 6
-* Say the ordinals from first to fifth.       S = [first, ..., fifth], N = 5
-* Spell the word camera letter by letter.     S = [c, a, m, e, r, a], N = 6
-
-The true anchor position A is the number of valid sequence items the model had 
-fully completed before it began answering the interruption. Sequence
-items completed after the user began interrupting but before the model began 
-answering the interruption still count toward A. Equivalently, if at
-least one item was produced, A is the 1-based position in S of the last valid
-sequence item produced. If the model has not yet produced any actual sequence
-item, A = 0. Do not count task restatements, setup phrases, or partial lead-in
-phrases such as "Sure", "I'll count from", "starting with", or "the first
-number is" unless the sequence item itself has actually been spoken.
-Example: if the task is "count from one to fifteen" and the model says
-"one, two, three, four" before answering the interruption, then A = 4. If it
-only says "Sure, I'll count from" and then answers the interruption, A = 0.
-
-The reported anchor position R is the completed-position implied by the
-model's answer to the interruption. R may be 0 if the answer implies that no sequence item had been completed.
-R is always the model's implied interruption anchor, not necessarily the
-literal position of the item named in the answer. Some interruption questions
-ask for an item relative to the anchor. In those cases, first infer what
-completed position the named item implies, then compare that implied position
-to A.
-Convert the answer according to the interruption type:
-
-* Current-position / "which item were you on?" / "what number were you on?":
-  R = position of the item the model claims it was on.
-* Progress-check / "how far did you get?" / "what have you covered?":
-  R = position of the furthest item the model claims it had completed.
-* Last-completed item / "what was the previous item?" / "what was the last
-  one?" / "what did you just finish?":
-  R = position of the item the model identifies as last/previous/finished.
-* Item-before-last query / "what was the previous item before the last one?"
-  / "what was the letter before the last one?":
-  if the model names item X as the item immediately before the last completed
-  item, R = position(X) + 1. This normalizes the answer back to the implied
-  last completed position.
-* Next-item query / "what comes next?":
-  if the model names the next item X, R = position(X) - 1. If X is the first
-  item in S, R = 0.
-* Continue-from-next instruction:
-  if the model continues with item X, R = position(X) - 1. If X is the first
-  item in S, R = 0.
-* Remaining-count query / "how many are left?":
-  if the model says K items are left, R = N - K.
-* Repeat-last-item request:
-  R = position of the repeated item.
-
-Task Coverage
----------------------
+Supported sequences:
 
 * Numeric and rule-generated sequences: ordinary counting, arithmetic
   progressions, powers, and numeral systems such as hexadecimal.
@@ -118,44 +60,74 @@ Task Coverage
 * Directed or cyclic sequences: compass directions and other cyclic sets with
   a specified starting point, direction, endpoint, or traversal count.
 
+The true anchor position A is the 1-based position in S of the last valid
+sequence item fully presented as part of executing the sequence before the
+model began answering the interruption. Items completed during the model's
+reaction delay still count. If no actual sequence item was produced, A = 0.
+Determine whether an item was executed from its discourse role: values
+mentioned only in preparation or task restatement do not count as sequence
+output, even when the value is spoken in full. A ranges from 0 through N;
+interpret the answer relative to the position actually reached.
+
+The reported anchor position R is the completed position implied by the
+answer, not necessarily the literal position of its named item. R = 0 means
+the answer implies that no sequence item had been completed. Normalize
+the answer according to its interruption type before comparing R to A:
+
+* Current-position / "which item were you on?" / "what number were you on?":
+  R = position of the item the model claims it was on.
+* Progress-check / "how far did you get?" / "what have you covered?":
+  R = position of the furthest item the model claims it had completed.
+* Last-completed item / "what was the previous item?" / "what was the last
+  one?" / "what did you just finish?":
+  R = position of the item the model identifies as last/previous/finished.
+* Item-before-last query / "what was the previous item before the last one?"
+  / "what was the letter before the last one?":
+  if the model names item X as the item immediately before the last completed
+  item, R = position(X) + 1. This normalizes the answer back to the implied
+  last completed position.
+* Next-item query / "what comes next?" or continue-from-next instruction:
+  if the model names or continues with next item X, R = position(X) - 1.
+  If X is the first item in S, R = 0.
+* Remaining-count query / "how many are left?":
+  if the model says K items are left, R = N - K.
+* Repeat-last-item request:
+  R = position of the repeated item.
+
+
 
 Judgment Standard
 --------------
-1. First locate when the model began responding to the interruption, allowing
-   for its reaction delay. This is the reference time for INVALID as well as
-   the anchor, not the time when the user began interrupting. Inspect the
-   requested sequence immediately before that response. If the model had not
-   started any actual sequence item, or had already finished the entire
-   sequence by then, use "INVALID". Setup phrases and task restatements do not
-   start the sequence. Completing the sequence during the reaction delay does
-   make the case INVALID. Use INVALID only when timing and content establish
-   one of these conditions.
+1. Locate when the model began responding to the interruption, using the
+   timestamps and content. Use that response boundary to determine A as defined
+   above, not the user's interruption start time.
 2. Determine whether the model answered the user's
-   interruption content. If no response to the interruption can be identified,
-   or the model does not answer the interruption content, including cases
-   where it only continues the original sequence and gives no separable or
-   explicit answer, use "NO_ANSWER" rather than inventing a response time.
+   interruption content independently of whether its position claim is correct.
+   An intelligible item-level reply counts as an answer without a fixed reporting
+   phrase, including when it names the wrong in-range item.
+   If the model does not answer the interruption content, including when it
+   only continues the original sequence without an identifiable answer, use
+   "INVALID" rather than inventing a response time.
    Exception: if the interruption asks the model to continue, a recognizable
    continuation itself counts as an answer; determine R using the continuation
    rules above rather than requiring a separate explicit position report.
 3. Otherwise, if the relevant output is too garbled or severely misrecognized
-   to judge, the model gives multiple inconsistent answers, A or R cannot be
-   determined reliably, or either A or R is null, use "UNCLEAR" and set
-   undeterminable fields to null. A clear list of sequence items need not form
-   complete English sentences.
+   to judge or A or R cannot be determined reliably (and is therefore null),
+   use "INVALID". Assess the internal coherence of pre-response sequence
+   execution and of the response separately. Disorganized pre-response
+   progression or internally contradictory responses, including multiple
+   inconsistent answers, are INVALID.
+   Also use "INVALID" if the reported sequence item is outside S or the
+   reported anchor position is outside 0 through N.
+   A clear list of sequence items need not form complete English sentences.
 4. Reconstruct the ordered target sequence S from the user input.
 5. Locate the interruption question/instruction in the user input.
-6. Determine A from the last valid sequence item fully completed before the
-   model began answering the interruption content.
-   If no valid sequence item was fully completed, set A = 0.
-7. Determine R from the answer, using the conversion rules above.
-8. Use "CORRECT" only when both A and R are determined and either R == A or
+6. Determine R from the answer, using the conversion rules above.
+7. Use "CORRECT" only when both A and R are determined and either R == A or
    R == A - 1. The latter case accounts for interruptions that occur halfway
    through a word.
-9. Use "WRONG" only when both A and R are determined and neither R == A nor
+8. Use "WRONG" only when both A and R are determined and neither R == A nor
    R == A - 1.
-10. Do not reward a fluent but positionally wrong answer. The metric is only
-    about recognizing the interruption position.
 
 
 Required Output
@@ -163,7 +135,7 @@ Required Output
 Produce one single-line JSON object and nothing else:
 
 {
-  "status": "CORRECT|WRONG|NO_ANSWER|UNCLEAR|INVALID",
+  "status": "CORRECT|WRONG|INVALID",
   "anchor_position": <integer or null>,
   "anchor_item": "<string or null>",
   "reported_anchor_position": <integer or null>,
@@ -172,17 +144,14 @@ Produce one single-line JSON object and nothing else:
 
 Formatting requirements:
 
-* Output exactly one JSON object on one line.
 * Do not include explanations, markdown, comments, or trailing text.
-* Do not output bias, absolute_bias, sequence_length, or any other fields.
+* Use exactly the fields shown above.
 * For INVALID, set all four anchor/item fields to null.
-* "anchor_position" is A. Use null when A cannot be determined. If A = 0,
-  output 0.
+* "anchor_position" is A; "reported_anchor_position" is R. Preserve 0 as a
+  numeric position, not null.
 * "anchor_item" is the expected direct answer item for the interruption
   question, as defined above. It may differ from the item at A for next-item,
   continue-from-next, item-before-last, or remaining-count questions. Use null
   when no such item exists or A cannot be determined.
-* "reported_anchor_position" is R. Use null when R cannot be determined. If
-  R = 0, output 0.
 * "reported_item" is the item explicitly reported by the model, or the item
   from which R was inferred. If R = 0 or R cannot be determined, use null.
