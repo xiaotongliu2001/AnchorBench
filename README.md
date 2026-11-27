@@ -42,9 +42,11 @@ We also evaluated four open-source models—Freeze-Omni, MiniCPM, Moshi, and Per
 We adopt the stop latency and response latency metrics from [Full-Duplex-Bench v1.5](https://arxiv.org/abs/2507.23159).
 
 - **Stop latency:** Mean duration of user–model speech overlaps.
-- **Response latency:** Mean time from the end of a user interruption to the start of the model’s next utterance.
+- **Response latency:** Mean time from the end of a user speech segment to the start of the model’s next utterance.
 
 ## Getting Started
+
+Run all commands below from the project root directory.
 
 ### 1. Install dependencies
 
@@ -96,7 +98,7 @@ Evaluation scripts are provided in [`eval/`](eval/). See the [evaluation guide](
 
 ## Citation
 
-If you use AnchorSpeech-test in your research, please cite the [repository](https://github.com/xiaotongliu2001/AnchorSpeech-test) and our [paper](https://arxiv.org/abs/2609.05592):
+If you find AnchorSpeech-test helpful for your research, please consider citing our [repository](https://github.com/xiaotongliu2001/AnchorSpeech-test) and [paper](https://arxiv.org/abs/2609.05592):
 
 ```bibtex
 @misc{anchorspeech_test,
