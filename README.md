@@ -1,4 +1,4 @@
-# AnchorBench: A Benchmark for Evaluating Speech Resumption After Interruption in Full-Duplex Models
+# AnchorBench: A Benchmark for Evaluating Speech Progress Awareness in Full-Duplex Models
 
 **Authors:** Xiaotong Liu, Xuanning Zhou
 
