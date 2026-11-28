@@ -9,7 +9,7 @@
 </div>
 
 ## Abstract
-Full-duplex speech models support user interruptions, but resuming speech appropriately requires the model to know what it had said before the interruption. We introduce AnchorBench, a benchmark for evaluating the ability of full-duplex models to identify their own progress in spoken responses. AnchorBench comprises two tasks: Count, which provides a fine-grained assessment of models’ ability to identify their current position in an ordered sequence, and Step, which assesses progress tracking in structured explanations and procedures that more closely reflect real-world scenarios. Each task contains 100 examples. We release the datasets and evaluation code to support reproducible evaluation and further research on reliable speech resumption in full-duplex dialogue.
+We introduce AnchorBench, a benchmark for evaluating the ability of full-duplex models to identify their own progress in spoken responses. AnchorBench comprises two tasks: Count, which provides a fine-grained assessment of models’ ability to identify their current position in an ordered sequence, and Step, which assesses progress tracking in structured explanations and procedures that more closely reflect real-world scenarios. Each task contains 100 examples. We release the datasets and evaluation code to support reproducible evaluation and further research on reliable speech resumption in full-duplex dialogue.
 
 ## What is Anchoring
 
