@@ -13,7 +13,7 @@ We introduce AnchorBench, a benchmark for evaluating the ability of full-duplex 
 
 ## What is Anchoring
 
-In the context of full-duplex modeling, anchoring refers to a model’s ability to resume from the appropriate point when a user interrupts its speech and asks it to continue. As illustrated below, the user interrupts an ongoing response and asks the model to identify its position. The anchor is determined by what the model has actually said: in Count, it is the position reached in a sequence; in Step, it is the progress reached in a structured explanation.
+In the context of full-duplex modeling, anchoring means users request the model to resume after interrupting. As illustrated below, the user interrupts an ongoing response and asks the model to identify its position. The anchor is determined by what the model has actually said: in Count, it is the position reached in a sequence; in Step, it is the progress reached in a structured explanation.
 
 ![Overview of the Count and Step tasks](overview.png)
 
@@ -47,7 +47,7 @@ In the context of full-duplex modeling, anchoring refers to a model’s ability 
 ### Metrics
 
 - **Correct:** Number of responses that correctly identify the anchor requested by the interruption.
-- **Valid:** Number of test cases remaining after excluding `INVALID` cases. Cases are invalid if the response to the interruption is missing, unintelligible, internally inconsistent, or otherwise unjudgeable.
+- **Valid:** Cases are invalid if the response to the interruption is missing, unintelligible, internally inconsistent, or otherwise unjudgeable.
 - **Accuracy (ACC):** Percentage of valid cases with correct responses, calculated as Correct / Valid × 100%.
 
 We adopt the stop latency and response latency metrics from [Full-Duplex-Bench v1.5](https://arxiv.org/abs/2507.23159).
