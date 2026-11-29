@@ -9,7 +9,7 @@
 </div>
 
 ## Abstract
-We introduce AnchorBench, a benchmark for evaluating the ability of full-duplex models to identify their own progress in spoken responses. AnchorBench comprises two tasks: Count, which provides a fine-grained assessment of models’ ability to identify their current position in an ordered sequence, and Step, which assesses progress tracking in structured explanations and procedures that more closely reflect real-world scenarios. Each task contains 100 examples. We release the datasets and evaluation code to support reproducible evaluation and further research on reliable speech resumption in full-duplex dialogue.
+We introduce AnchorBench, a benchmark for evaluating the ability of full-duplex models to identify their own progress in spoken responses. AnchorBench comprises two tasks: Counting, which requires the model to count sequentially, and Walkthrough, which requires the model to provide step-by-step explanations or instructions, making it more representative of real-world scenarios. Each task contains 100 examples. We release the datasets and evaluation code to support reproducible evaluation and further research on reliable speech resumption in full-duplex dialogue.
 
 ## What is Anchoring
 
@@ -112,14 +112,6 @@ Evaluation scripts are provided in [`eval/`](eval/). See the [evaluation guide](
 If you find AnchorBench helpful for your research, please consider citing our [repository](https://github.com/xiaotongliu2001/AnchorBench) and [paper](https://arxiv.org/abs/2609.05592):
 
 ```bibtex
-@misc{anchorbench,
-  title        = {{AnchorBench}: A Benchmark for Evaluating Speech Resumption After Interruption in Full-Duplex Models},
-  author       = {Liu, Xiaotong and Zhou, Xuanning},
-  year         = {2026},
-  howpublished = {GitHub repository},
-  url          = {https://github.com/xiaotongliu2001/AnchorBench}
-}
-
 @article{zhou2026selflistening,
   title={What Did I Just Say? Self-Listening for Full-Duplex Speech Models},
   author={Zhou, Xuanning and Ao, Junyi and Liu, Xiaotong and Ko, Tom and Wang, Benyou and Li, Haizhou},
