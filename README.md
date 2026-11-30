@@ -13,13 +13,13 @@ We introduce AnchorBench, a benchmark for evaluating the ability of full-duplex 
 
 ## What is Anchoring
 
-In the context of full-duplex modeling, anchoring means users request the model to resume after interrupting. As illustrated below, the user interrupts an ongoing response and asks the model to identify its position. The anchor is determined by what the model has actually said: in Count, it is the position reached in a sequence; in Step, it is the progress reached in a structured explanation.
+In the context of full-duplex modeling, Anchoring is an interruption during an ongoing task that tests whether a model can retain and report the task's current state—for example, the number it has reached while counting or the step it has completed in a procedure.
 
-![Overview of the Count and Step tasks](overview.png)
+![Overview of the Counting and Walkthrough tasks](overview.png)
 
 ## Evaluation Results
 
-### Count (100 Cases)
+### Counting (100 Cases)
 
 | Model | ACC ↑ | # Correct ↑ | # Valid ↑ | Stop Latency (s) ↓ | Response Latency (s) ↓ |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -31,7 +31,7 @@ In the context of full-duplex modeling, anchoring means users request the model 
 | Moshi | 8.33% | 1 | 12 | 0.945 | 4.704 |
 | PersonaPlex | 30.00% | 6 | 20 | 0.653 | **0.333** |
 
-### Step (100 Cases)
+### Walkthrough (100 Cases)
 
 | Model | ACC ↑ | # Correct ↑ | # Valid ↑ | Stop Latency (s) ↓ | Response Latency (s) ↓ |
 | --- | ---: | ---: | ---: | ---: | ---: |
