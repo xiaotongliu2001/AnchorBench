@@ -109,7 +109,8 @@ def process_sample(sample_dir: Path, source: str) -> bool:
     if missing_asr:
         print(f"ERROR: Missing ASR JSON file: {asr_path.resolve()}")
     if missing_wav or missing_asr:
-        return False
+        missing_paths = [path.resolve() for path in (wav_path, asr_path) if not path.exists()]
+        raise FileNotFoundError("Missing required input files: " + ", ".join(map(str, missing_paths)))
 
     asr_data = json.loads(asr_path.read_text(encoding="utf-8"))
     chunks = asr_data.get("chunks", [])
@@ -152,14 +153,11 @@ def main() -> None:
 
     root = Path(args.root_dir)
     written = 0
-    skipped = 0
     for sample_dir in sample_directories(root):
-        if process_sample(sample_dir, args.source):
-            written += 1
-        else:
-            skipped += 1
+        process_sample(sample_dir, args.source)
+        written += 1
     output_name = "metadata.json" if args.source == "input" else f"{args.source}_metadata.json"
-    print(f"{output_name} written={written} skipped={skipped}")
+    print(f"{output_name} written={written}")
 
 
 if __name__ == "__main__":
