@@ -1,4 +1,4 @@
-# Tested with Python 3.10 in the full-duplex-bench environment.
+# Python 3.10 dependencies for the anchorbench environment.
 --extra-index-url https://download.pytorch.org/whl/cu128
 
 # GPU stack: keep the CUDA 12.8 builds used by the working environment.

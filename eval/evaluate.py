@@ -13,12 +13,12 @@ from typing import Any
 from common import PROJECT_ROOT, load_environment, read_json, required_environment, sample_directories, write_json
 
 STATUSES = ("CORRECT", "WRONG", "INVALID")
-COUNT_FIELDS = {"status", "anchor_position", "anchor_item", "reported_anchor_position", "reported_item"}
+COUNTING_FIELDS = {"status", "anchor_position", "anchor_item", "reported_anchor_position", "reported_item"}
 
 
 def parse_result(content: str, task: str) -> dict[str, Any]:
     result = json.loads(content)
-    fields = COUNT_FIELDS if task == "counting" else {"status", "reason"}
+    fields = COUNTING_FIELDS if task == "counting" else {"status", "reason"}
     if not isinstance(result, dict) or set(result) != fields:
         raise ValueError(f"Judge must return exactly {sorted(fields)}")
     label = result["status"]
@@ -34,7 +34,7 @@ def parse_result(content: str, task: str) -> dict[str, Any]:
         for field in ("anchor_item", "reported_item"):
             if result[field] is not None and not isinstance(result[field], str):
                 raise ValueError(f"{field} must be a string or null")
-        if label == "INVALID" and any(result[f] is not None for f in COUNT_FIELDS - {"status"}):
+        if label == "INVALID" and any(result[f] is not None for f in COUNTING_FIELDS - {"status"}):
             raise ValueError("INVALID requires null anchor/item fields")
         if label in {"CORRECT", "WRONG"}:
             a, r = result["anchor_position"], result["reported_anchor_position"]

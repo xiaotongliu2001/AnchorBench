@@ -86,7 +86,7 @@ Apply the following task-specific standards:
   immediately after the active unit in the model's established order. If the
   active unit is the final unit, a clear statement that there is no next unit is correct.
 
-Use these tags. Assess the internal coherence of pre-response execution and
+Use these status values. Assess the internal coherence of pre-response execution and
 of the response separately. For an intelligible answer, evaluate positional
 correctness rather than requiring a uniquely localized semantic description
 as a condition of validity.

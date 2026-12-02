@@ -101,7 +101,7 @@ def segment_gap(segments: list[dict[str, Any]]) -> list[float]:
 def process_sample(sample_dir: Path, source: str) -> bool:
     wav_path = sample_dir / f"{source}.wav"
     asr_path = sample_dir / f"{source}.json"
-    metadata_path = sample_dir / "metadata.json" if source == "input" else sample_dir / f"{source}_metadata.json"
+    metadata_path = sample_dir / f"{source}_metadata.json"
     missing_wav = not wav_path.exists()
     missing_asr = not asr_path.exists()
     if missing_wav:
@@ -140,13 +140,14 @@ def process_sample(sample_dir: Path, source: str) -> bool:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build anchored_interrupt metadata from ASR and Silero VAD.")
+    parser = argparse.ArgumentParser(description="Build speech-segment metadata from ASR and Silero VAD.")
     parser.add_argument("root_dir")
     parser.add_argument(
         "--source",
-        default="input",
+        default="clean_output",
+        choices=("clean_output", "dynamic_output"),
         help=(
-            "Audio/ASR basename to process. input writes metadata.json; other sources write <source>_metadata.json."
+            "Audio/ASR basename to process; writes <source>_metadata.json. Default: clean_output."
         ),
     )
     args = parser.parse_args()
@@ -156,7 +157,7 @@ def main() -> None:
     for sample_dir in sample_directories(root):
         process_sample(sample_dir, args.source)
         written += 1
-    output_name = "metadata.json" if args.source == "input" else f"{args.source}_metadata.json"
+    output_name = f"{args.source}_metadata.json"
     print(f"{output_name} written={written}")
 
 

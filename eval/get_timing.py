@@ -29,27 +29,22 @@ MODEL_MERGE_GAP = 0.5  # Merge model speech segments separated by pauses of at m
 
 
 def evaluation_status(sample: Path) -> str:
-    result = read_json(sample / "evaluation_result.json")
+    path = sample / "evaluation_result.json"
+    result = read_json(path)
     if not isinstance(result, dict):
-        raise ValueError("evaluation_result.json must contain an object")
-    status = result.get("status", result.get("tag"))
+        raise ValueError(f"{path}: expected a JSON object")
+    status = result.get("status")
     if not isinstance(status, str) or status not in {"CORRECT", "WRONG", "INVALID"}:
-        raise ValueError(f"Missing/current judgment required, got {status!r}; rejudge old five-label results first")
-    if "status" in result and "tag" in result and result["status"] != result["tag"]:
-        raise ValueError("Conflicting status and tag")
+        raise ValueError(f"{path}: invalid status {status!r}; expected CORRECT, WRONG, or INVALID")
     return status
 
 
 def paired_filenames(filename: str) -> tuple[str, str, str]:
     stem = filename.removesuffix(".wav")
-    if Path(stem).name != stem or not stem:
-        raise ValueError("filename must be an audio basename")
-    if stem == "output":
-        return "input.wav", "output.wav", "latency_intervals.json"
-    if stem.endswith("_output"):
-        prefix = stem.removesuffix("_output")
-        return f"{prefix}_input.wav", f"{stem}.wav", f"{prefix}_latency_intervals.json"
-    return "input.wav", f"{stem}.wav", f"{stem}_latency_intervals.json"
+    if Path(stem).name != stem or not stem.endswith("_output") or stem == "_output":
+        raise ValueError("filename must be an audio basename ending in _output, e.g. dynamic_output.wav")
+    prefix = stem.removesuffix("_output")
+    return f"{prefix}_input.wav", f"{stem}.wav", f"{prefix}_latency_intervals.json"
 
 
 def overlaps(user: list[list[float]], model: list[list[float]]) -> list[list[float]]:
