@@ -18,13 +18,13 @@ COUNT_FIELDS = {"status", "anchor_position", "anchor_item", "reported_anchor_pos
 
 def parse_result(content: str, task: str) -> dict[str, Any]:
     result = json.loads(content)
-    fields = COUNT_FIELDS if task == "count" else {"status", "reason"}
+    fields = COUNT_FIELDS if task == "counting" else {"status", "reason"}
     if not isinstance(result, dict) or set(result) != fields:
         raise ValueError(f"Judge must return exactly {sorted(fields)}")
     label = result["status"]
     if label not in STATUSES:
         raise ValueError(f"Unsupported judgment: {label}")
-    if task == "step":
+    if task == "walkthrough":
         if not isinstance(result["reason"], str) or not result["reason"].strip():
             raise ValueError("Judge reason must be a nonempty string")
     else:
@@ -58,8 +58,8 @@ def summarize(records: list[dict[str, Any]], total: int) -> dict[str, Any]:
 
 
 def input_paths(sample: Path, task: str) -> tuple[Path, Path]:
-    source = sample / ("dynamic_input.json" if task == "count" else "metadata.json")
-    target = sample / ("dynamic_output.json" if task == "count" else "dynamic_output_metadata.json")
+    source = sample / ("dynamic_input.json" if task == "counting" else "metadata.json")
+    target = sample / ("dynamic_output.json" if task == "counting" else "dynamic_output_metadata.json")
     return source, target
 
 
@@ -99,9 +99,7 @@ def evaluate_sample(sample: Path, args: argparse.Namespace, prompt: str, config:
                         raise
                     time.sleep(min(2**attempt, 30))
     except Exception as exc:
-        record.update(status="ERROR", error_type=type(exc).__name__)
-        if isinstance(exc, (FileNotFoundError, ValueError, KeyError, json.JSONDecodeError)):
-            record["error"] = str(exc)
+        record.update(status="ERROR", error_type=type(exc).__name__, error=str(exc))
     write_json(sample / "evaluation_result.json", record.get("judgment", record))
     return record
 
@@ -109,7 +107,7 @@ def evaluate_sample(sample: Path, args: argparse.Namespace, prompt: str, config:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root_dir", type=Path, help="Directory containing numbered sample folders")
-    parser.add_argument("--task", required=True, choices=("count", "step"))
+    parser.add_argument("--task", required=True, choices=("counting", "walkthrough"))
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--retries", type=int, default=2, help="Additional attempts for request/parse failures")
     args = parser.parse_args()
@@ -118,7 +116,7 @@ def main() -> int:
     load_environment()
     args.root_dir = args.root_dir.expanduser().resolve()
     dirs = sample_directories(args.root_dir)
-    prompt_path = PROJECT_ROOT / "eval" / "prompt" / f"anchor_{args.task}_release.txt"
+    prompt_path = PROJECT_ROOT / "eval" / "prompt" / f"anchor_{args.task}.txt"
     prompt = prompt_path.read_text(encoding="utf-8")
     required_environment("JUDGE_API_KEY")
     config = {

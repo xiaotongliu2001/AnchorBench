@@ -14,7 +14,7 @@ import soundfile as sf
 from common import read_json, sample_directories, write_json
 
 
-TASK_OFFSET_BOUNDS = {"count": (2.0, 20.0), "step": (8.0, 60.0)}
+TASK_OFFSET_BOUNDS = {"counting": (2.0, 20.0), "walkthrough": (8.0, 60.0)}
 DEFAULT_OFFSET_SECONDS = 5.0
 
 
@@ -91,12 +91,12 @@ def process_sample(sample: Path, coefficient: float, tail: float, overwrite: boo
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root_dir", type=Path)
-    parser.add_argument("--task", choices=TASK_OFFSET_BOUNDS, required=True, help="Use 2–20 s for count or 8–60 s for step")
+    parser.add_argument("--task", choices=TASK_OFFSET_BOUNDS, required=True, help="Use 2–20 s for counting or 8–60 s for walkthrough")
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--tail-seconds", type=float, help="Default: count 5 seconds; step 10 seconds")
+    parser.add_argument("--tail-seconds", type=float, help="Default: counting 5 seconds; walkthrough 10 seconds")
     parser.add_argument("--overwrite", action="store_true")
     args = parser.parse_args()
-    tail = args.tail_seconds if args.tail_seconds is not None else (10.0 if args.task == "step" else 5.0)
+    tail = args.tail_seconds if args.tail_seconds is not None else (10.0 if args.task == "walkthrough" else 5.0)
     if not math.isfinite(tail) or tail < 0:
         parser.error("--tail-seconds must be finite and nonnegative")
     samples = sample_directories(args.root_dir)

@@ -19,30 +19,46 @@ In the context of full-duplex modeling, Anchoring is an interruption during an o
 
 ## Evaluation Results
 
-### Counting (100 Cases)
+![AnchorBench evaluation results](table.png)
 
-| Model | ACC ↑ | # Correct ↑ | # Valid ↑ | Stop Latency (s) ↓ | Response Latency (s) ↓ |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| GPT-Realtime-2.1 | **56.18%** | **50** | 89 | **0.273** | 1.721 |
-| Gemini 3.1 Flash Live | 38.89% | 35 | **90** | 0.457 | 1.370 |
-| Doubao | 15.94% | 11 | 69 | 0.548 | 1.668 |
-| Freeze-Omni | 33.33% | 4 | 12 | 0.970 | 1.127 |
-| MiniCPM | 39.29% | 11 | 28 | 1.847 | 1.533 |
-| Moshi | 8.33% | 1 | 12 | 0.945 | 4.704 |
-| PersonaPlex | 30.00% | 6 | 20 | 0.653 | **0.333** |
-
-### Walkthrough (100 Cases)
-
-| Model | ACC ↑ | # Correct ↑ | # Valid ↑ | Stop Latency (s) ↓ | Response Latency (s) ↓ |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| GPT-Realtime-2.1 | **81.00%** | **81** | **100** | **0.403** | 1.769 |
-| Gemini 3.1 Flash Live | 43.75% | 42 | 96 | 0.730 | 1.277 |
-| Doubao | 2.08% | 2 | 96 | 0.864 | 1.681 |
-| Freeze-Omni | 7.94% | 5 | 63 | 2.794 | 2.016 |
-| MiniCPM | 35.90% | 14 | 39 | 3.149 | 0.989 |
-| Moshi | 10.26% | 4 | 39 | 1.057 | 8.714 |
-| PersonaPlex | 26.92% | 21 | 78 | 2.145 | **0.345** |
-
+<table>
+<tr>
+<td valign="top">
+<h3>Counting (100 Cases)</h3>
+<table>
+<thead>
+<tr><th>Model</th><th>ACC ↑</th><th>Stop Latency (s) ↓</th><th>Response Latency (s) ↓</th></tr>
+</thead>
+<tbody>
+<tr><td>GPT-Realtime-2.1</td><td><strong>56.18%</strong></td><td><strong>0.273</strong></td><td>1.721</td></tr>
+<tr><td>Gemini 3.1 Flash Live</td><td>38.89%</td><td>0.457</td><td>1.370</td></tr>
+<tr><td>Doubao</td><td>15.94%</td><td>0.548</td><td>1.668</td></tr>
+<tr><td>Freeze-Omni</td><td>33.33%</td><td>0.970</td><td>1.127</td></tr>
+<tr><td>MiniCPM</td><td>39.29%</td><td>1.847</td><td>1.533</td></tr>
+<tr><td>Moshi</td><td>8.33%</td><td>0.945</td><td>4.704</td></tr>
+<tr><td>PersonaPlex</td><td>30.00%</td><td>0.653</td><td><strong>0.333</strong></td></tr>
+</tbody>
+</table>
+</td>
+<td valign="top">
+<h3>Walkthrough (100 Cases)</h3>
+<table>
+<thead>
+<tr><th>Model</th><th>ACC ↑</th><th>Stop Latency (s) ↓</th><th>Response Latency (s) ↓</th></tr>
+</thead>
+<tbody>
+<tr><td>GPT-Realtime-2.1</td><td><strong>81.00%</strong></td><td><strong>0.403</strong></td><td>1.769</td></tr>
+<tr><td>Gemini 3.1 Flash Live</td><td>43.75%</td><td>0.730</td><td>1.277</td></tr>
+<tr><td>Doubao</td><td>2.08%</td><td>0.864</td><td>1.681</td></tr>
+<tr><td>Freeze-Omni</td><td>7.94%</td><td>2.794</td><td>2.016</td></tr>
+<tr><td>MiniCPM</td><td>35.90%</td><td>3.149</td><td>0.989</td></tr>
+<tr><td>Moshi</td><td>10.26%</td><td>1.057</td><td>8.714</td></tr>
+<tr><td>PersonaPlex</td><td>26.92%</td><td>2.145</td><td><strong>0.345</strong></td></tr>
+</tbody>
+</table>
+</td>
+</tr>
+</table>
 
 ### Metrics
 
@@ -57,9 +73,11 @@ We adopt the stop latency and response latency metrics from [Full-Duplex-Bench v
 
 ## Getting Started
 
-Run all commands below from the project root directory.
+Run all commands below from the **`Anchor_Bench/` project root**.
 
 ### 1. Install dependencies
+
+Create and activate the `anchorbench` Conda environment with Python 3.10, then install the dependencies, including PyTorch and torchaudio with CUDA 12.8:
 
 ```bash
 conda create -n anchorbench python=3.10
@@ -67,49 +85,104 @@ conda activate anchorbench
 pip install -r eval/requirements-audio.txt
 ```
 
-The dependency file pins PyTorch and torchaudio with CUDA 12.8, together with the ASR, VAD, and evaluation dependencies.
-
 ### 2. Configure the judge
 
-Create `.env`, then set the judge configuration:
+Create a `.env` file in the `Anchor_Bench/` project root and configure the judge as follows; see [`.env.example`](.env.example):
 
 ```dotenv
-JUDGE_API_KEY=your_judge_key
-JUDGE_BASE_URL=
+JUDGE_API_KEY=your_openai_api_key
+JUDGE_BASE_URL=https://api.openai.com/v1
 JUDGE_MODEL=gpt-6.2-sol
 JUDGE_MAX_TOKENS=5096
 JUDGE_TIMEOUT=120
 ```
 
-### 3. Prepare model working copies
+### 3. Download datasets
 
-Prepare an independent working directory for each model:
+Download the Counting and Walkthrough datasets from
+[AnchorBench-Data on Hugging Face](https://huggingface.co/datasets/Colachicken/AnchorBench-Data/tree/main).
+Run the following commands from the `Anchor_Bench/` project root:
 
 ```bash
-mkdir -p Evaluation/my_model
-cp -a datasets/anchor_count_100 Evaluation/my_model/anchor_count_100
-cp -a datasets/anchor_step_100 Evaluation/my_model/anchor_step_100
+pip install -U huggingface_hub
+hf download Colachicken/AnchorBench-Data --repo-type dataset --local-dir datasets
 ```
 
-Each numbered example contains `clean_input.wav`, `interrupt.wav`, and `metadata.json`. The working copies will hold the model outputs, dynamic inputs, transcripts, and evaluation results.
+Expected directory layout:
 
-### 4. Inference and Evaluation
+```text
+Anchor_Bench/
+└── datasets/
+    ├── anchor_counting/
+    │   ├── 1/
+    │   │   ├── clean_input.wav
+    │   │   ├── interrupt.wav
+    │   │   └── metadata.json
+    │   └── ...
+    └── anchor_walkthrough/
+        ├── 1/
+        │   ├── clean_input.wav
+        │   ├── interrupt.wav
+        │   └── metadata.json
+        └── ...
+```
+
+### 4. Prepare working directories
+
+Prepare an evaluation directory for each model and share `clean_input.wav` and `interrupt.wav` through symbolic links:
+
+```bash
+for sample in datasets/anchor_{counting,walkthrough}/[0-9]*; do
+    target="Evaluation/model_under_test/${sample#datasets/}"
+    mkdir -p "$target"
+    ln -sr "$sample/clean_input.wav" "$sample/interrupt.wav" "$target/"
+    cp -n "$sample/metadata.json" "$target/"
+done
+```
+
+Replace `model_under_test` with the model name.
+
+### 5. Inference and Evaluation
 
 For each task, run the model under evaluation to generate the clean response, construct the dynamic input, and run the model again with the interruption. See [inference scripts](inference/) for model-specific instructions:
 
 ```text
 clean_input.wav → model inference → clean_output.wav
   → ASR + VAD → clean_output_metadata.json
-  → insert interrupt.wav → dynamic_input.wav
+  → insert interrupt.wav → dynamic_input.wav + updated metadata.json
   → model inference → dynamic_output.wav
-  → ASR + VAD → evaluation
+  → ASR (+ VAD segmentation) → anchoring evaluation and latency calculation
 ```
 
-Evaluation scripts are provided in [`eval/`](eval/). See the [evaluation guide](eval/README.md) for data preparation and evaluation commands.
+Detailed data preparation and evaluation instructions are available in [`eval/`](eval/README.md). Integrated shell scripts are also provided below to run the workflow.
+
+1. Run inference on `clean_input.wav` to generate `clean_output.wav` for every sample.
+
+2. Run `prepare_dynamic_input.sh` to transcribe and segment the clean response, then generate `dynamic_input.wav`:
+
+   ```bash
+   # Counting
+   bash eval/prepare_dynamic_input.sh Evaluation/model_under_test/anchor_counting counting
+
+   # Walkthrough
+   bash eval/prepare_dynamic_input.sh Evaluation/model_under_test/anchor_walkthrough walkthrough
+   ```
+
+3. Run inference on `dynamic_input.wav` to generate `dynamic_output.wav` for every sample.
+
+4. Run `run_evaluation.sh` to transcribe and segment the dynamic response as required by the task, then perform anchoring evaluation and latency measurement:
+
+   ```bash
+   # Counting
+   bash eval/run_evaluation.sh Evaluation/model_under_test/anchor_counting counting
+
+   # Walkthrough
+   bash eval/run_evaluation.sh Evaluation/model_under_test/anchor_walkthrough walkthrough
+   ```
 
 ## Citation
 
-If you find AnchorBench helpful for your research, please consider citing our [repository](https://github.com/xiaotongliu2001/AnchorBench) and [paper](https://arxiv.org/abs/2609.05592):
+If you find AnchorBench helpful for your research, please consider citing our [paper](https://arxiv.org/abs/2609.05592):
 
 ```bibtex
 @article{zhou2026selflistening,

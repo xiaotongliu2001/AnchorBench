@@ -1,4 +1,21 @@
-"""Extract VAD overlap and response intervals for CORRECT/WRONG cases only."""
+"""Extract VAD-based stop-latency and response-latency intervals for CORRECT/WRONG cases only.
+
+Attribution and license:
+    The interval calculations are adapted from Full-Duplex-Bench v1.5 by
+    Guan-Ting Lin and collaborators, specifically v1_v1.5/evaluation/get_timing.py:
+    https://github.com/DanielLin94144/Full-Duplex-Bench/blob/main/v1_v1.5/evaluation/get_timing.py
+    The upstream repository is licensed under CC BY-NC 4.0; the adapted material
+    remains subject to that license:
+    https://github.com/DanielLin94144/Full-Duplex-Bench/blob/main/LICENSE
+    https://creativecommons.org/licenses/by-nc/4.0/
+    Changes for AnchorBench include judgment filtering, configurable audio
+    filenames and shared audio/VAD helpers.
+
+Reference:
+    Lin et al. (2025). Full-Duplex-Bench v1.5: Evaluating Overlap Handling
+    for Full-Duplex Speech Models. arXiv:2507.23159.
+    https://arxiv.org/abs/2507.23159
+"""
 
 from __future__ import annotations
 
@@ -7,8 +24,8 @@ from pathlib import Path
 
 from common import read_json, sample_directories, write_json
 
-USER_MERGE_GAP = 0.6
-MODEL_MERGE_GAP = 0.5
+USER_MERGE_GAP = 0.6  # Merge user speech segments separated by pauses of at most 600 ms.
+MODEL_MERGE_GAP = 0.5  # Merge model speech segments separated by pauses of at most 500 ms.
 
 
 def evaluation_status(sample: Path) -> str:
@@ -36,7 +53,7 @@ def paired_filenames(filename: str) -> tuple[str, str, str]:
 
 
 def overlaps(user: list[list[float]], model: list[list[float]]) -> list[list[float]]:
-    """Match utils/get_timing.py: shortest overlap per rounded end time."""
+    """Follow FDB v1.5: keep the shortest overlap for each end time rounded to milliseconds."""
     best = {}
     i = j = 0
     while i < len(user) and j < len(model):
@@ -55,7 +72,7 @@ def overlaps(user: list[list[float]], model: list[list[float]]) -> list[list[flo
 
 
 def response_gaps(user: list[list[float]], model: list[list[float]]) -> list[list[float]]:
-    """Match utils/get_timing.py: next model start strictly after user end."""
+    """Follow FDB v1.5: find the next model speech start strictly after each user speech end."""
     best = {}
     for _, user_end in user:
         start = next((s for s, _ in model if s > user_end), None)
@@ -96,18 +113,13 @@ def main() -> int:
 
     torch.set_num_threads(1)
     written = excluded = 0
-    errors = []
     for sample in sample_directories(args.root_dir):
-        try:
-            if process_sample(sample, args.filename):
-                written += 1
-            else:
-                excluded += 1
-        except (OSError, ValueError, KeyError, RuntimeError) as exc:
-            errors.append(sample.name)
-            print(f"{sample.name}: ERROR {exc}", flush=True)
-    print(f"intervals written={written} excluded_invalid={excluded} errors={errors}", flush=True)
-    return int(bool(errors))
+        if process_sample(sample, args.filename):
+            written += 1
+        else:
+            excluded += 1
+    print(f"intervals written={written} excluded_invalid={excluded}", flush=True)
+    return 0
 
 
 if __name__ == "__main__":

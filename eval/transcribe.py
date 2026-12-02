@@ -1,4 +1,23 @@
-"""Transcribe full audio with the CUDA Parakeet backend used by asr2.py."""
+"""Transcribe audio files with Parakeet ASR and save text with word-level timestamps as JSON.
+
+Attribution and license:
+    Adapted from Full-Duplex-Bench's v1_v1.5/get_transcript/asr.py by
+    Guan-Ting Lin and collaborators:
+    https://github.com/DanielLin94144/Full-Duplex-Bench/blob/main/v1_v1.5/get_transcript/asr.py
+    The upstream repository is licensed under CC BY-NC 4.0; the adapted material
+    remains subject to that license:
+    https://github.com/DanielLin94144/Full-Duplex-Bench/blob/main/LICENSE
+    https://creativecommons.org/licenses/by-nc/4.0/
+    Changes for AnchorBench include optional local checkpoint loading,
+    automatic temporary-file cleanup, and atomic JSON output.
+    The ASR model used here is NVIDIA's nvidia/parakeet-tdt-0.6b-v2:
+    https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2
+
+Reference:
+    Lin et al. (2025). Full-Duplex-Bench v1.5: Evaluating Overlap Handling
+    for Full-Duplex Speech Models. arXiv:2507.23159.
+    https://arxiv.org/abs/2507.23159
+"""
 
 from __future__ import annotations
 

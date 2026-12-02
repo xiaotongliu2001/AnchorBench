@@ -102,7 +102,13 @@ def process_sample(sample_dir: Path, source: str) -> bool:
     wav_path = sample_dir / f"{source}.wav"
     asr_path = sample_dir / f"{source}.json"
     metadata_path = sample_dir / "metadata.json" if source == "input" else sample_dir / f"{source}_metadata.json"
-    if not wav_path.exists() or not asr_path.exists():
+    missing_wav = not wav_path.exists()
+    missing_asr = not asr_path.exists()
+    if missing_wav:
+        print(f"ERROR: Missing WAV file: {wav_path.resolve()}")
+    if missing_asr:
+        print(f"ERROR: Missing ASR JSON file: {asr_path.resolve()}")
+    if missing_wav or missing_asr:
         return False
 
     asr_data = json.loads(asr_path.read_text(encoding="utf-8"))

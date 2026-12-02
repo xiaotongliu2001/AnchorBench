@@ -1,6 +1,6 @@
 # AnchorBench Evaluation
 
-This directory contains evaluation scripts for AnchorSpeech-test.
+This directory contains evaluation scripts for AnchorBench.
 
 Run all commands below from the **`Anchor_Bench/` project root**. The positional `root_dir` argument is a dataset directory containing numbered case subdirectories such as `1/`, `2/`, and `3/`.
 
@@ -8,33 +8,29 @@ Run all commands below from the **`Anchor_Bench/` project root**. The positional
 
 ### Dependencies
 
-Use Python 3.10, as tested in the `full-duplex-bench` environment, and install the dependencies, including PyTorch and torchaudio with CUDA 12.8:
+Create and activate the `anchorbench` Conda environment with Python 3.10, then install the dependencies, including PyTorch and torchaudio with CUDA 12.8:
 
 ```bash
+conda create -n anchorbench python=3.10
+conda activate anchorbench
 pip install -r eval/requirements-audio.txt
 ```
 
 ### Judge configuration
 
-Configure the judge in `Anchor_Bench/.env`; see [`.env.example`](../.env.example):
+Create a `.env` file in the `Anchor_Bench/` project root and configure the judge as follows; see [`.env.example`](../.env.example):
 
 ```dotenv
-JUDGE_API_KEY=your_judge_key
-JUDGE_BASE_URL=https://your-compatible-endpoint/v1
-JUDGE_MODEL=your_judge_model
+JUDGE_API_KEY=your_openai_api_key
+JUDGE_BASE_URL=https://api.openai.com/v1
+JUDGE_MODEL=gpt-6.2-sol
 JUDGE_MAX_TOKENS=5096
 JUDGE_TIMEOUT=120
 ```
 
 ## 2. Full Workflow from Audio
 
-Because systems may differ in content, speaking rate, and buffering, the runtime interruption point is calibrated against each system's generated speech. Prepare separate working copies of Count and Step for each model:
-
-```bash
-mkdir -p Evaluation/my_model
-cp -a datasets/anchor_count_100 Evaluation/my_model/anchor_count_100
-cp -a datasets/anchor_step_100 Evaluation/my_model/anchor_step_100
-```
+Because systems may differ in content, speaking rate, and buffering, the runtime interruption point is calibrated against each system's generated speech.
 
 The processing order is:
 
@@ -43,51 +39,99 @@ clean_input.wav → model inference → clean_output.wav
   → ASR + VAD → clean_output_metadata.json
   → insert interrupt.wav → dynamic_input.wav + updated metadata.json
   → model inference → dynamic_output.wav
-  → ASR (+ VAD segmentation) → anchoring evaluation
+  → ASR (+ VAD segmentation) → anchoring evaluation and latency calculation
 ```
 
-### A. Clean inference and transcription
+### A. Download datasets
 
-Run the model under evaluation to generate `clean_output.wav` from `clean_input.wav` using the corresponding [inference scripts](../inference/), then transcribe and segment the clean response:
+Download the Counting and Walkthrough datasets from
+[AnchorBench-Data on Hugging Face](https://huggingface.co/datasets/Colachicken/AnchorBench-Data/tree/main).
+Run the following commands from the `Anchor_Bench/` project root:
 
 ```bash
-python eval/transcribe.py Evaluation/my_model/anchor_count_100 --audio-name clean_output.wav
-python eval/build_metadata.py Evaluation/my_model/anchor_count_100 --source clean_output
-
-python eval/transcribe.py Evaluation/my_model/anchor_step_100 --audio-name clean_output.wav
-python eval/build_metadata.py Evaluation/my_model/anchor_step_100 --source clean_output
+pip install -U huggingface_hub
+hf download Colachicken/AnchorBench-Data --repo-type dataset --local-dir datasets
 ```
 
-### B. Construct dynamic inputs
+Expected directory layout:
+
+```text
+Anchor_Bench/
+└── datasets/
+    ├── anchor_counting/
+    │   ├── 1/
+    │   │   ├── clean_input.wav
+    │   │   ├── interrupt.wav
+    │   │   └── metadata.json
+    │   └── ...
+    └── anchor_walkthrough/
+        ├── 1/
+        │   ├── clean_input.wav
+        │   ├── interrupt.wav
+        │   └── metadata.json
+        └── ...
+```
+
+### B. Prepare working directories
+
+Prepare an evaluation directory for each model and share `clean_input.wav` and `interrupt.wav` through symbolic links:
+
+```bash
+for sample in datasets/anchor_{counting,walkthrough}/[0-9]*; do
+    target="Evaluation/model_under_test/${sample#datasets/}"
+    mkdir -p "$target"
+    ln -sr "$sample/clean_input.wav" "$sample/interrupt.wav" "$target/"
+    cp -n "$sample/metadata.json" "$target/"
+done
+```
+
+Replace `model_under_test` with the model name.
+
+### C. Clean inference and transcription
+
+Run inference on `clean_input.wav` to generate `clean_output.wav` using the corresponding [inference scripts](../inference/), then transcribe and segment the response:
+
+```bash
+# Counting
+python eval/transcribe.py Evaluation/model_under_test/anchor_counting --audio-name clean_output.wav
+python eval/build_metadata.py Evaluation/model_under_test/anchor_counting --source clean_output
+
+# Walkthrough
+python eval/transcribe.py Evaluation/model_under_test/anchor_walkthrough --audio-name clean_output.wav
+python eval/build_metadata.py Evaluation/model_under_test/anchor_walkthrough --source clean_output
+```
+
+### D. Construct dynamic inputs
 
 Construct `dynamic_input.wav` by placing the interruption according to the clean response duration and update `metadata.json` with the resulting timestamps:
 
 ```bash
-python eval/get_dynamic_input.py Evaluation/my_model/anchor_count_100 --task count
-python eval/get_dynamic_input.py Evaluation/my_model/anchor_step_100 --task step
+# Counting
+python eval/get_dynamic_input.py Evaluation/model_under_test/anchor_counting --task counting
+
+# Walkthrough
+python eval/get_dynamic_input.py Evaluation/model_under_test/anchor_walkthrough --task walkthrough
 ```
 
-### C. Dynamic inference and transcription
+### E. Dynamic inference and transcription
 
-Run inference on `dynamic_input.wav` to generate `dynamic_output.wav`, then prepare the task-specific transcripts and metadata below.
+Run inference on `dynamic_input.wav` to generate `dynamic_output.wav`, then prepare the transcripts and metadata below.
 
-For Count, transcribe both input and output audio:
+For Counting, transcribe both input and output audio:
 
 ```bash
-python eval/transcribe.py Evaluation/my_model/anchor_count_100 --audio-name dynamic_input.wav
-python eval/transcribe.py Evaluation/my_model/anchor_count_100 --audio-name dynamic_output.wav
+# Counting
+python eval/transcribe.py Evaluation/model_under_test/anchor_counting --audio-name dynamic_input.wav
+python eval/transcribe.py Evaluation/model_under_test/anchor_counting --audio-name dynamic_output.wav
 ```
 
-For Step, transcribe dynamic_output.wav in the Step working directory, then generate the speech-segment metadata required for scoring:
+For Walkthrough, transcribe dynamic_output.wav in the Walkthrough working directory, then generate the speech-segment metadata required for scoring:
 
 ```bash
-python eval/transcribe.py Evaluation/my_model/anchor_step_100 --audio-name dynamic_output.wav
-python eval/build_metadata.py Evaluation/my_model/anchor_step_100 --source dynamic_output
+# Walkthrough
+python eval/transcribe.py Evaluation/model_under_test/anchor_walkthrough --audio-name dynamic_output.wav
+python eval/build_metadata.py Evaluation/model_under_test/anchor_walkthrough --source dynamic_output
 ```
-
-This creates `dynamic_output_metadata.json` in each case directory. Count uses word-aligned transcripts directly and does not require this segmentation step.
-
-Once the required transcripts and metadata are ready, follow Section 4 to run evaluation.
 
 ## 3. Dataset Layout and Input Formats
 
@@ -96,7 +140,7 @@ Once the required transcripts and metadata are ready, follow Section 4 to run ev
 After inference and audio processing, a working directory typically contains:
 
 ```text
-Evaluation/my_model/anchor_count_100/
+Evaluation/model_under_test/anchor_counting/
 ├── 1/
 │   ├── clean_input.wav              # First user question on the input timeline
 │   ├── interrupt.wav                # Interruption utterance
@@ -105,18 +149,21 @@ Evaluation/my_model/anchor_count_100/
 │   ├── clean_output_metadata.json   # Clean response speech segments
 │   ├── dynamic_input.wav            # Input with the interruption inserted
 │   ├── metadata.json                # Dynamic input text and segment timestamps
-│   ├── dynamic_input.json           # Word-aligned dynamic input, used by count
+│   ├── dynamic_input.json           # Word-aligned dynamic input, used by counting
 │   ├── dynamic_output.wav           # Model response to the dynamic input
-│   ├── dynamic_output.json          # Word-aligned dynamic response
-│   └── dynamic_output_metadata.json # Dynamic response segments, used by step
+│   └── dynamic_output.json          # Word-aligned dynamic response
 └── 2/
 ```
 
-The `clean_` prefix denotes an uninterrupted control run. The `dynamic_` prefix denotes a run in which the user interruption is inserted during the model response.
+Walkthrough uses the same per-case layout, except that `dynamic_input.json` is
+not required and `dynamic_output_metadata.json` is generated from
+`dynamic_output.json` for scoring.
 
-### `count`: word-aligned transcripts
+The `clean_` prefix denotes a run without user interruption. The `dynamic_` prefix denotes a run in which the user interruption is inserted during the model response.
 
-The `count` task reads `dynamic_input.json` and `dynamic_output.json` by default. Both use this format:
+### `counting`: word-aligned transcripts
+
+The `counting` task reads `dynamic_input.json` and `dynamic_output.json` by default. Both use this format:
 
 ```json
 {
@@ -129,9 +176,9 @@ The `count` task reads `dynamic_input.json` and `dynamic_output.json` by default
 }
 ```
 
-### `step`: speech segments
+### `walkthrough`: speech segments
 
-The `step` task reads `metadata.json` and `dynamic_output_metadata.json` directly. Example input metadata:
+The `walkthrough` task reads `metadata.json` and `dynamic_output_metadata.json` directly. Example input metadata:
 
 ```json
 {
@@ -147,8 +194,11 @@ The `step` task reads `metadata.json` and `dynamic_output_metadata.json` directl
 ## 4. Score Existing Transcripts
 
 ```bash
-python eval/evaluate.py Evaluation/my_model/anchor_count_100 --task count
-python eval/evaluate.py Evaluation/my_model/anchor_step_100 --task step
+# Counting
+python eval/evaluate.py Evaluation/model_under_test/anchor_counting --task counting
+
+# Walkthrough
+python eval/evaluate.py Evaluation/model_under_test/anchor_walkthrough --task walkthrough
 ```
 
 
@@ -159,14 +209,14 @@ python eval/evaluate.py Evaluation/my_model/anchor_step_100 --task step
 | `--workers` | Number of concurrent case requests | `4` |
 | `--retries` | Additional attempts after request or response-parsing failures | `2` |
 
-`root_dir` and `--task count|step` are required. Use `--help` to display the CLI.
+`root_dir` and `--task counting|walkthrough` are required. Use `--help` to display the CLI.
 
 ### Evaluation outputs
 
 Per-case results are saved in their original case directories, and the summary is saved in the dataset directory:
 
 ```text
-Evaluation/my_model/anchor_count_100/
+Evaluation/model_under_test/anchor_counting/
 ├── 1/
 │   └── evaluation_result.json
 ├── 2/
@@ -174,9 +224,7 @@ Evaluation/my_model/anchor_count_100/
 └── summary.json
 ```
 
-`evaluation_result.json` uses `status` for both tasks, with anchor fields for `count` and `reason` for `step`. Failed cases contain an `ERROR` status and error details.
-
-`summary.json` contains category counts, completion status, the effective denominator, and anchoring accuracy (ACC).
+`summary.json` contains category counts, completion status, the number of valid cases, and anchoring accuracy (ACC).
 
 Example summary using synthetic counts:
 
@@ -204,10 +252,16 @@ After scoring, calculate latency for `CORRECT` and `WRONG` cases. `INVALID`
 cases are excluded.
 
 ```bash
-python eval/get_timing.py Evaluation/my_model/anchor_count_100
-python eval/compute_latency.py Evaluation/my_model/anchor_count_100 --task count
-python eval/get_timing.py Evaluation/my_model/anchor_step_100
-python eval/compute_latency.py Evaluation/my_model/anchor_step_100 --task step
+# Counting
+python eval/get_timing.py Evaluation/model_under_test/anchor_counting
+python eval/compute_latency.py Evaluation/model_under_test/anchor_counting
+
+# Walkthrough
+python eval/get_timing.py Evaluation/model_under_test/anchor_walkthrough
+python eval/compute_latency.py Evaluation/model_under_test/anchor_walkthrough
 ```
 
-By default, the scripts read `dynamic_input.wav` and `dynamic_output.wav`.
+By default, `get_timing.py` reads `dynamic_input.wav` and `dynamic_output.wav`
+and writes `dynamic_latency_intervals.json` in each included case directory.
+`compute_latency.py` reads these interval files and writes
+`dynamic_latency_summary.json` in the dataset directory.
