@@ -13,7 +13,7 @@ TOOL_NAME_VOLC_SEARCH = "volc_search"
 TOOL_NAME_EXIT = "detect_exit_intent"
 SEARCH_API_URL = "https://open.feedcoopapi.com/search_api/web_search"
 
-# daemon 线程池，进程退出时不会阻塞解释器。
+# Daemon threads do not block interpreter shutdown.
 _EXECUTOR = ThreadPoolExecutor(max_workers=4, thread_name_prefix="tooldemo")
 
 
@@ -48,11 +48,11 @@ def build_tools() -> list[dict[str, Any]]:
             "type": "function",
             "name": TOOL_NAME_EXIT,
             "description": (
-                "用于识别用户是否明确表达结束、退出当前对话的意图。仅当用户明确提出终止会话、"
-                "结束交互、关闭对话时，才可调用此工具。正向触发关键词包含但不限于：中文类（退出、结束、"
-                "关闭、不聊了、到此为止、终止对话、再见、拜拜、结束吧、挂了、退下、滚蛋、滚下去、停止对话、"
-                "结束聊天、退了、结束会话）、英文类（exit、close、end、quit、stop）。注意：用户仅切换话题、"
-                "暂停讨论、稍后再聊、吐槽抱怨但未明确要求结束对话时，严禁调用此工具。"
+                "Detect an explicit request to end or exit the current conversation. "
+                "Call this tool only when the user clearly asks to terminate the session or interaction. "
+                "Triggers include exit, close, end, quit, stop, goodbye, hang up, go away, "
+                "and equivalent expressions in other languages. Do not call this tool when the user "
+                "only changes topics, pauses, suggests talking later, or complains without asking to end the conversation."
             ),
             "parameters": {
                 "type": "object",
@@ -70,7 +70,7 @@ async def run_tool(item: FunctionCallItem, search_api_key: str) -> str:
         return await run_volc_search(item.arguments, search_api_key)
     if item.name == TOOL_NAME_EXIT:
         return run_exit_intent(item.arguments)
-    return f"{item.name}工具未注册"
+    return f"Tool {item.name} is not registered"
 
 
 def parse_queries(arguments: str) -> list[str]:
@@ -94,7 +94,7 @@ def parse_queries(arguments: str) -> list[str]:
 async def run_volc_search(arguments: str, search_api_key: str) -> str:
     queries = parse_queries(arguments)
     if not queries:
-        return "volc_search参数解析失败"
+        return "Failed to parse volc_search arguments"
     if not search_api_key:
         return "volcSearchAPIKey is required for volc_search"
 
@@ -107,15 +107,15 @@ async def run_volc_search(arguments: str, search_api_key: str) -> str:
             continue
         success.append(result)
     if not success:
-        return "volc_search工具调用失败"
+        return "volc_search tool call failed"
     if len(success) == 1:
         return json.dumps({"result": success[0]}, ensure_ascii=False)
     return json.dumps({"results": success}, ensure_ascii=False)
 
 
 def run_exit_intent(arguments: str) -> str:
-    # 模型仅在确认用户要退出时才会调用此工具，因此被调用即视为退出。
-    return "退出成功"
+    # A tool call confirms the user's intent to exit.
+    return "Exited successfully"
 
 
 def search_api_key_client(api_key: str, query: str) -> dict[str, Any]:
@@ -153,13 +153,12 @@ def search_api_key_client(api_key: str, query: str) -> dict[str, Any]:
 
 
 async def to_thread(func, *args, **kwargs):
-    # 使用独立线程池执行阻塞调用，避免默认 executor 的线程
-    # 在解释器退出时被 join 而导致进程卡死（Python 3.7 无 shutdown_default_executor）。
+    # Use a separate pool to avoid shutdown hangs on Python 3.7.
     loop = asyncio.get_event_loop()
     call = functools.partial(func, *args, **kwargs)
     return await loop.run_in_executor(_EXECUTOR, call)
 
 
 def shutdown_executor() -> None:
-    # 进程退出前调用，关闭工具线程池，避免遗留线程阻塞解释器退出。
+    # Close the tool pool before process exit.
     _EXECUTOR.shutdown(wait=False)

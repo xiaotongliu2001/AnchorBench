@@ -45,7 +45,7 @@ class RealtimeClient:
 
     async def connect(self) -> None:
         headers = {
-            # 二选一
+            # Choose one.
             # "Authorization": "Bearer " + self.cfg.api_key,
             "X-Api-Key": self.cfg.api_key,
         }
@@ -72,8 +72,7 @@ class RealtimeClient:
             return
         try:
             await self.session_close()
-            # 发送 session.close 后等待服务端回 session.closed（带超时）。
-            # 接收循环此时已退出，这里负责读取剩余下行帧。
+            # Drain remaining frames and wait for session.closed with a timeout.
             await self._wait_session_closed()
         except Exception as e:
             print(f"session.close error: {e}")
@@ -142,7 +141,10 @@ class RealtimeClient:
             "tts": {"extra": {}},
             "dialog": {
                 "extra": {
-                    "audit_response": "抱歉，这个问题我无法回答，你可以换个其他话题，我会尽力为你提供帮助。",
+                    "audit_response": (
+                        "Sorry, I can't answer that question. "
+                        "Please try another topic, and I'll do my best to help."
+                    ),
                     "enable_loudness_norm": True,
                     "enable_music": False,
                 },
@@ -294,7 +296,7 @@ class RealtimeClient:
         for call, output in zip(calls, outputs):
             if isinstance(output, Exception):
                 print(f"[FC] tool call fail, call_id={call.call_id}, err={output}")
-                output_text = f"{call.name}工具调用失败"
+                output_text = f"Tool {call.name} call failed"
             else:
                 output_text = output
             response_items.append(

@@ -22,7 +22,7 @@ class DemoConfig:
     api_key: str = ""
     search_api_key: str = ""
     model: str = "1.2.6.1"
-    instructions: str = "You are a helpful voice assistant. Answer the user's latest request directly and concisely."
+    instructions: str = "You are a creative assistant that helps with design tasks."
     speaker: str = "zh_male_xiaotian_jupiter_bigtts"
     asr_format: str = DEFAULT_PCM
     tts_format: str = PCM_S16LE
