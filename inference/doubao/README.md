@@ -1,6 +1,6 @@
 # Doubao Inference
 
-This directory provides inference scripts for evaluating Doubao on AnchorBench.
+This directory provides inference scripts for evaluating [Doubao](https://docs.volcengine.com/docs/doubao-voice/end-to-end-real-time-voice-full-duplex-version?lang=en) on AnchorBench.
 
 Run all commands from the `Anchor_Bench/` project root.
 
@@ -9,7 +9,7 @@ Run all commands from the `Anchor_Bench/` project root.
 ```bash
 conda create -n doubao python=3.10
 conda activate doubao
-pip install -r inference/doubao/requirements.txt python-dotenv
+pip install -r inference/doubao/requirements.txt
 ```
 
 ## 2. Configure the API

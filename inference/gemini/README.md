@@ -1,6 +1,6 @@
 # Gemini Inference
 
-This directory provides inference scripts for evaluating Gemini Live on AnchorBench.
+This directory provides inference scripts for evaluating [Gemini Live](https://ai.google.dev/gemini-api/docs/live) on AnchorBench.
 
 Run all commands from the `Anchor_Bench/` project root.
 

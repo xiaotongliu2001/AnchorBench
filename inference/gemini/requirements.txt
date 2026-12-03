@@ -1,4 +1,5 @@
 google-genai
+httpx[socks]
 numpy
 python-dotenv
 scipy
