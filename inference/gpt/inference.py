@@ -60,11 +60,10 @@ def run_case(sample: Path, args: argparse.Namespace) -> bool:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Run gpt on numbered benchmark sample folders")
+    parser = argparse.ArgumentParser(description="Run gpt on numbered benchmark sample folders", allow_abbrev=False)
     parser.add_argument("root_dir", type=Path)
     parser.add_argument("--prefix", default="dynamic_", help="Exact prefix: clean_ reads clean_input.wav")
     parser.add_argument("--workers", type=int, default=4)
-    parser.add_argument("--mode", choices=("single-turn", "interruption"))
     parser.add_argument(
         "--model",
         default="gpt-realtime-2.1",
@@ -75,7 +74,6 @@ def main() -> int:
     args = parser.parse_args()
     if args.workers < 1 or any(c in args.prefix for c in ("/", "\\")):
         parser.error("workers must be positive and prefix must be a filename prefix")
-    args.mode = args.mode or ("single-turn" if args.prefix == "clean_" else "interruption")
     load_dotenv(BASE.parents[1] / ".env", override=False)
     root = args.root_dir.expanduser().resolve()
     samples = sorted((p for p in root.iterdir() if p.is_dir() and p.name.isdigit()), key=lambda p: int(p.name))

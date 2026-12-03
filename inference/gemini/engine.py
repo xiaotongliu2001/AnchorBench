@@ -3,18 +3,15 @@
 
 from __future__ import annotations
 
-import argparse
 import asyncio
 import json
 import math
 import os
-import re
 import time
 import wave
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from datetime import datetime, timezone
-from glob import glob
 from pathlib import Path
 from typing import Any
 
@@ -722,109 +719,3 @@ async def process_single_file(
     )
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     return True
-
-
-def safe_model_name(model: str) -> str:
-    return re.sub(r"[^A-Za-z0-9._-]+", "-", model).strip("-")
-
-
-def resolve_filename(mode: str, requested: str | None) -> str:
-    if requested:
-        return requested
-    # In the full-duplex single-turn control, the microphone remains open after
-    # the first user question. clean_input.wav preserves the complete benchmark
-    # timeline while replacing the second user utterance with PCM silence.
-    return "clean_input" if mode == MODE_SINGLE_TURN else "input"
-
-
-def validate_files(
-    base_dir: Path,
-    filename: str,
-    mode: str,
-) -> list[dict[str, Any]]:
-    pattern = str(base_dir / "*" / f"{filename}.wav")
-    results = []
-    for path_string in sorted(glob(pattern)):
-        path = Path(path_string)
-        audio = read_and_resample_audio(path)
-        results.append(
-            {
-                "input_path": str(path),
-                "mode": mode,
-                "source_sample_rate": audio.source_sample_rate,
-                "original_duration_ms": round_ms(audio.original_duration_ms),
-                "streamed_duration_ms": round_ms(audio.streamed_duration_ms),
-                "chunks": len(split_audio_chunks(audio.pcm)),
-                "chunk_duration_ms": CHUNK_DURATION_MS,
-            }
-        )
-    return results
-
-
-async def batch_process(args: argparse.Namespace) -> None:
-    base_dir = Path(args.base_dir).expanduser().resolve()
-    filename = resolve_filename(args.mode, args.filename)
-    validation = validate_files(base_dir, filename, args.mode)
-    if not validation:
-        raise FileNotFoundError("no files matched {}".format(base_dir / "*" / f"{filename}.wav"))
-    if args.validate_only:
-        print(json.dumps(validation, ensure_ascii=False, indent=2))
-        return
-
-    if load_dotenv is None:
-        raise RuntimeError("python-dotenv is required for a paid API run")
-    load_dotenv(Path(__file__).resolve().parents[2] / ".env")
-    api_key = os.getenv("GEMINI_API_KEY")
-    if not api_key:
-        raise RuntimeError("GEMINI_API_KEY is required for a paid API run")
-
-    output_subdir = args.output_subdir or f"run_{safe_model_name(MODEL)}_{args.mode}"
-    success = 0
-    for index, item in enumerate(validation, start=1):
-        input_path = Path(item["input_path"])
-        output_dir = input_path.parent / output_subdir
-        print(f"\n[{index}/{len(validation)}] {input_path}")
-        if await process_single_file(
-            input_path=input_path,
-            output_dir=output_dir,
-            mode=args.mode,
-            api_key=api_key,
-            overwrite=args.overwrite,
-            final_response_timeout_seconds=args.final_response_timeout_seconds,
-        ):
-            success += 1
-    print(f"\nDone. {success}/{len(validation)}")
-
-
-def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Run Gemini Live on AnchorBench single-turn or interruption audio")
-    parser.add_argument("--base-dir", required=True)
-    parser.add_argument(
-        "--mode",
-        choices=VALID_MODES,
-        default=MODE_SINGLE_TURN,
-    )
-    parser.add_argument(
-        "--filename",
-        "--prefix",
-        dest="filename",
-        default=None,
-        help=("Input WAV stem; defaults to clean_input for single-turn and input for interruption"),
-    )
-    parser.add_argument(
-        "--output-subdir",
-        default=None,
-        help="Per-sample result directory name",
-    )
-    parser.add_argument("--overwrite", action="store_true")
-    parser.add_argument("--validate-only", action="store_true")
-    parser.add_argument(
-        "--final-response-timeout-seconds",
-        type=float,
-        default=FINAL_RESPONSE_TIMEOUT_SECONDS,
-    )
-    return parser
-
-
-if __name__ == "__main__":
-    asyncio.run(batch_process(build_parser().parse_args()))

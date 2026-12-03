@@ -61,20 +61,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Run gemini on numbered benchmark sample folders")
     parser.add_argument("root_dir", type=Path)
     parser.add_argument("--prefix", default="dynamic_", help="Exact prefix: clean_ reads clean_input.wav")
-    parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--mode", choices=("single-turn", "interruption"))
-    parser.add_argument(
-        "--model",
-        default=None,
-        help="Set the Gemini model through GEMINI_MODEL instead",
-    )
     parser.add_argument("--overwrite", action="store_true")
     parser.add_argument("--validate-only", action="store_true")
     args = parser.parse_args()
-    if args.workers < 1 or any(c in args.prefix for c in ("/", "\\")):
-        parser.error("workers must be positive and prefix must be a filename prefix")
-    if args.workers != 1 or args.model is not None:
-        parser.error("Gemini preserves sequential sessions and its original model configuration")
+    if any(c in args.prefix for c in ("/", "\\")):
+        parser.error("prefix must be a filename prefix")
     args.mode = args.mode or ("single-turn" if args.prefix == "clean_" else "interruption")
     load_dotenv(BASE.parents[1] / ".env", override=False)
     root = args.root_dir.expanduser().resolve()
@@ -85,7 +77,7 @@ def main() -> int:
     if missing:
         parser.error("Missing inputs: " + ", ".join(missing))
     failures = 0
-    with ThreadPoolExecutor(max_workers=args.workers) as executor:
+    with ThreadPoolExecutor(max_workers=1) as executor:
         pending = {executor.submit(run_case, sample, args): sample for sample in samples}
         for future in as_completed(pending):
             try:
