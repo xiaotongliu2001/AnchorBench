@@ -105,7 +105,7 @@ Run the following commands from the `Anchor_Bench/` project root:
 
 ```bash
 pip install -U huggingface_hub
-hf download Colachicken/AnchorBench-Data --repo-type dataset --local-dir datasets
+hf download AnchorBench/AnchorBench-Data --repo-type dataset --local-dir datasets
 ```
 
 Expected directory layout:
