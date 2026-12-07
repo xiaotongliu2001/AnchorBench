@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="logo.jpg" alt="AnchorBench logo" width="200">
+</p>
+
 # AnchorBench: A Benchmark for Evaluating Speech Progress Awareness in Full-Duplex Models
 
 **Authors:** Xiaotong Liu, Xuanning Zhou
@@ -5,6 +9,7 @@
 <div align="center">
 
 [![arXiv](https://img.shields.io/badge/arXiv-2609.05592-b31b1b.svg?logo=arXiv)](https://arxiv.org/abs/2609.05592)
+[![Hugging Face Dataset](https://img.shields.io/badge/🤗%20Hugging%20Face-Dataset-yellow)](https://huggingface.co/datasets/Colachicken/AnchorBench)
 
 </div>
 
@@ -100,12 +105,12 @@ JUDGE_TIMEOUT=120
 ### 3. Download datasets
 
 Download the Counting and Walkthrough datasets from
-[AnchorBench-Data on Hugging Face](https://huggingface.co/datasets/Colachicken/AnchorBench-Data/tree/main).
+[AnchorBench on Hugging Face](https://huggingface.co/datasets/Colachicken/AnchorBench/tree/main).
 Run the following commands from the `Anchor_Bench/` project root:
 
 ```bash
 pip install -U huggingface_hub
-hf download AnchorBench/AnchorBench-Data --repo-type dataset --local-dir datasets
+hf download Colachicken/AnchorBench --repo-type dataset --local-dir datasets
 ```
 
 Expected directory layout:
