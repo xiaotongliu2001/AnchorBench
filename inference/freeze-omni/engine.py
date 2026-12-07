@@ -4,6 +4,7 @@ import asyncio
 import json
 import queue
 import sys
+import threading
 import time
 import warnings
 from pathlib import Path
@@ -58,6 +59,10 @@ class FreezeOmniClient:
         self.flush_seconds = flush_seconds
         self.max_extra_seconds = max_extra_seconds
         self.audio_q = queue.Queue()
+        self.audio_lock = threading.Lock()
+        self.stop_events = 0
+        self.discarded_queued_bytes = 0
+        self.discarded_pending_bytes = 0
         self.log_q = queue.Queue()
         self.log_lines = []
         self.pending = bytearray()
@@ -98,16 +103,26 @@ class FreezeOmniClient:
         print("[SIO] disconnected", flush=True)
 
     def _on_audio(self, data: bytes):
-        self.received_bytes += len(data)
-        self.audio_q.put(data)
-        self.muted = False
+        with self.audio_lock:
+            self.received_bytes += len(data)
+            self.audio_q.put(data)
+            self.muted = False
 
     def _on_server_log(self, data):
         self.log_q.put(str(data))
 
     def _on_stop_tts(self):
-        self.pending.clear()
-        self.muted = True
+        # Clear both buffers atomically with audio receipt and frame extraction.
+        with self.audio_lock:
+            self.stop_events += 1
+            self.discarded_pending_bytes += len(self.pending)
+            self.pending.clear()
+            while True:
+                try:
+                    self.discarded_queued_bytes += len(self.audio_q.get_nowait())
+                except queue.Empty:
+                    break
+            self.muted = True
 
     def _on_too_many(self, *_, **__):
         if not self.completed:
@@ -158,19 +173,21 @@ class FreezeOmniClient:
             for frame in tx_frames:
                 self.sio.emit("audio", compact_json({"audio": list(frame.tobytes()), "sample_rate": SEND_SR}))
                 self._drain_logs()
-                while not self.audio_q.empty():
-                    self.pending.extend(self.audio_q.get())
-                self.max_pending_bytes = max(self.max_pending_bytes, len(self.pending))
+                with self.audio_lock:
+                    while not self.audio_q.empty():
+                        self.pending.extend(self.audio_q.get())
+                    self.max_pending_bytes = max(self.max_pending_bytes, len(self.pending))
 
-                chunk = b"" if self.muted else self.pending[:RX_BYTES]
-                self.pending = self.pending[RX_BYTES:]
-                if len(chunk) < RX_BYTES:
-                    chunk += b"\x00" * (RX_BYTES - len(chunk))
+                    chunk = b"" if self.muted else self.pending[:RX_BYTES]
+                    self.pending = self.pending[RX_BYTES:]
+                    if len(chunk) < RX_BYTES:
+                        chunk += b"\x00" * (RX_BYTES - len(chunk))
                 fout.write(np.frombuffer(chunk, dtype=np.int16))
                 frames_written += 1
                 await pace()
 
-            received_tts = bool(self.pending)
+            with self.audio_lock:
+                received_tts = bool(self.pending)
             first_tts_deadline = time.monotonic() + max(self.flush_seconds, 5.0)
             quiet_until = time.monotonic() + self.flush_seconds
             hard_stop = time.monotonic() + self.max_extra_seconds
@@ -178,22 +195,23 @@ class FreezeOmniClient:
             while time.monotonic() < hard_stop:
                 self.sio.emit("audio", compact_json({"audio": list(silence_frame.tobytes()), "sample_rate": SEND_SR}))
                 self._drain_logs()
-                while not self.audio_q.empty():
-                    self.pending.extend(self.audio_q.get())
-                    received_tts = True
-                    quiet_until = time.monotonic() + self.flush_seconds
-                self.max_pending_bytes = max(self.max_pending_bytes, len(self.pending))
-                if (
-                    not self.pending
-                    and time.monotonic() >= quiet_until
-                    and (received_tts or time.monotonic() >= first_tts_deadline)
-                ):
-                    self.termination_reason = "quiet"
-                    break
-                chunk = b"" if self.muted else self.pending[:RX_BYTES]
-                self.pending = self.pending[RX_BYTES:]
-                if len(chunk) < RX_BYTES:
-                    chunk += b"\x00" * (RX_BYTES - len(chunk))
+                with self.audio_lock:
+                    while not self.audio_q.empty():
+                        self.pending.extend(self.audio_q.get())
+                        received_tts = True
+                        quiet_until = time.monotonic() + self.flush_seconds
+                    self.max_pending_bytes = max(self.max_pending_bytes, len(self.pending))
+                    if (
+                        not self.pending
+                        and time.monotonic() >= quiet_until
+                        and (received_tts or time.monotonic() >= first_tts_deadline)
+                    ):
+                        self.termination_reason = "quiet"
+                        break
+                    chunk = b"" if self.muted else self.pending[:RX_BYTES]
+                    self.pending = self.pending[RX_BYTES:]
+                    if len(chunk) < RX_BYTES:
+                        chunk += b"\x00" * (RX_BYTES - len(chunk))
                 fout.write(np.frombuffer(chunk, dtype=np.int16))
                 frames_written += 1
                 await pace()
@@ -204,7 +222,10 @@ class FreezeOmniClient:
                            "input_seconds": len(wav) / SEND_SR,
                            "received_audio_seconds": self.received_bytes / (RECV_SR * 2),
                            "pending_audio_seconds": len(self.pending) / (RECV_SR * 2),
-                           "max_pending_audio_seconds": self.max_pending_bytes / (RECV_SR * 2)}
+                           "max_pending_audio_seconds": self.max_pending_bytes / (RECV_SR * 2),
+                           "stop_events": self.stop_events,
+                           "discarded_queued_audio_seconds": self.discarded_queued_bytes / (RECV_SR * 2),
+                           "discarded_pending_audio_seconds": self.discarded_pending_bytes / (RECV_SR * 2)}
 
         self._write_log()
         self.completed = True
