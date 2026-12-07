@@ -22,6 +22,7 @@ htmlcov/
 /Evaluation_*/
 /temp/
 /inference/minicpm*/
+!/inference/minicpm-o-4.5/
 *.log
 
 # Generated evaluation results.
