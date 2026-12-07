@@ -1,9 +1,8 @@
 # AnchorBench: A Benchmark for Evaluating Speech Progress Awareness in Full-Duplex Models
 
-**Authors:** Xiaotong Liu, Xuanning Zhou
 
 <p align="center">
-  <img src="logo.jpg" alt="AnchorBench logo" width="70%">
+  <img src="docs/logo.jpg" alt="AnchorBench logo" width="70%">
 </p>
 
 <div align="center">
@@ -20,11 +19,11 @@ We introduce AnchorBench, a benchmark for evaluating the ability of full-duplex 
 
 In the context of full-duplex modeling, Anchoring is an interruption during an ongoing task that tests whether a model can retain and report the task's current state—for example, the number it has reached while counting or the step it has completed in a procedure.
 
-![Overview of the Counting and Walkthrough tasks](overview.png)
+![Overview of the Counting and Walkthrough tasks](docs/overview.png)
 
 ## Evaluation Results
 
-![AnchorBench evaluation results](table.png)
+![AnchorBench evaluation results](docs/table.png)
 
 <table>
 <tr>
@@ -75,6 +74,8 @@ We adopt the stop latency and response latency metrics from [Full-Duplex-Bench v
 
 - **Stop latency:** Mean duration of user–model speech overlaps.
 - **Response latency:** Mean time from the end of a user speech segment to the start of the model’s next utterance.
+
+> **Evaluation note.** For this release, we expanded the evaluation dataset and refined the criteria for judging model responses. As a result, the scores reported here may differ from those in the [paper](https://arxiv.org/abs/2609.05592).
 
 ## Getting Started
 
