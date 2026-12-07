@@ -1,10 +1,10 @@
-<p align="center">
-  <img src="logo.jpg" alt="AnchorBench logo" width="70%">
-</p>
-
 # AnchorBench: A Benchmark for Evaluating Speech Progress Awareness in Full-Duplex Models
 
 **Authors:** Xiaotong Liu, Xuanning Zhou
+
+<p align="center">
+  <img src="logo.jpg" alt="AnchorBench logo" width="70%">
+</p>
 
 <div align="center">
 
