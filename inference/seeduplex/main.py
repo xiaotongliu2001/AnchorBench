@@ -707,7 +707,7 @@ def validate_input(
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Stream single-turn or interruption WAV audio to Doubao realtime")
+    parser = argparse.ArgumentParser(description="Stream single-turn or interruption WAV audio to Seeduplex realtime")
     parser.add_argument("--audio", required=True, help="16 kHz mono PCM16 WAV")
     parser.add_argument(
         "--mode",

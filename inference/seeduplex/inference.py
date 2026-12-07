@@ -1,4 +1,4 @@
-"""Run Doubao inference sequentially on numbered benchmark sample directories."""
+"""Run Seeduplex inference sequentially on numbered benchmark sample directories."""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ def run_case(sample: Path, args: argparse.Namespace) -> bool:
     audio = sample / f"{args.prefix}input.wav"
     output = sample / f"{args.prefix}output.wav"
     metadata = sample / "metadata.json"
-    log_root = sample / "logs" / (args.prefix.rstrip("_") or "default") / "doubao"
+    log_root = sample / "logs" / (args.prefix.rstrip("_") or "default") / "seeduplex"
     completion = log_root / "completed.json"
     if args.validate_only:
         from main import validate_input
@@ -84,7 +84,7 @@ def main() -> int:
             # Keep exception strings out of terminal logs to avoid exposing credentials.
             print(f"[error] {sample.name}: {type(exc).__name__}", flush=True)
         failures += not success
-        print(f"[doubao] {sample.name}: {'ok' if success else 'failed'}", flush=True)
+        print(f"[seeduplex] {sample.name}: {'ok' if success else 'failed'}", flush=True)
     return 1 if failures else 0
 
 
