@@ -37,11 +37,11 @@ In the context of full-duplex modeling, Anchoring is an interruption during an o
 <tbody>
 <tr><td>GPT-Realtime-2.1</td><td><strong>56.18%</strong></td><td><strong>0.273</strong></td><td>1.721</td></tr>
 <tr><td>Gemini 3.1 Flash Live</td><td>38.89%</td><td>0.457</td><td>1.370</td></tr>
-<tr><td>Doubao</td><td>15.94%</td><td>0.548</td><td>1.668</td></tr>
-<tr><td>Freeze-Omni</td><td>33.33%</td><td>0.970</td><td>1.127</td></tr>
+<tr><td>Seeduplex</td><td>15.94%</td><td>0.548</td><td>1.668</td></tr>
+<tr><td>Freeze-Omni</td><td>23.08%</td><td>1.149</td><td>1.189</td></tr>
 <tr><td>MiniCPM</td><td>39.29%</td><td>1.847</td><td>1.533</td></tr>
 <tr><td>Moshi</td><td>8.33%</td><td>0.945</td><td>4.704</td></tr>
-<tr><td>PersonaPlex</td><td>30.00%</td><td>0.653</td><td><strong>0.333</strong></td></tr>
+<tr><td>PersonaPlex</td><td>31.58%</td><td>0.631</td><td><strong>0.343</strong></td></tr>
 </tbody>
 </table>
 </td>
@@ -54,11 +54,11 @@ In the context of full-duplex modeling, Anchoring is an interruption during an o
 <tbody>
 <tr><td>GPT-Realtime-2.1</td><td><strong>81.00%</strong></td><td><strong>0.403</strong></td><td>1.769</td></tr>
 <tr><td>Gemini 3.1 Flash Live</td><td>43.75%</td><td>0.730</td><td>1.277</td></tr>
-<tr><td>Doubao</td><td>2.08%</td><td>0.864</td><td>1.681</td></tr>
-<tr><td>Freeze-Omni</td><td>7.94%</td><td>2.794</td><td>2.016</td></tr>
+<tr><td>Seeduplex</td><td>2.08%</td><td>0.864</td><td>1.681</td></tr>
+<tr><td>Freeze-Omni</td><td>10.00%</td><td>2.731</td><td>1.860</td></tr>
 <tr><td>MiniCPM</td><td>35.90%</td><td>3.149</td><td>0.989</td></tr>
 <tr><td>Moshi</td><td>10.26%</td><td>1.057</td><td>8.714</td></tr>
-<tr><td>PersonaPlex</td><td>26.92%</td><td>2.145</td><td><strong>0.345</strong></td></tr>
+<tr><td>PersonaPlex</td><td>28.40%</td><td>2.078</td><td><strong>0.350</strong></td></tr>
 </tbody>
 </table>
 </td>
