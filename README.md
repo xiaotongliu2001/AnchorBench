@@ -35,13 +35,13 @@ In the context of full-duplex modeling, Anchoring is an interruption during an o
 <tr><th>Model</th><th>ACC ↑</th><th>Stop Latency (s) ↓</th><th>Response Latency (s) ↓</th></tr>
 </thead>
 <tbody>
-<tr><td>GPT-Realtime-2.1</td><td><strong>56.18%</strong></td><td><strong>0.273</strong></td><td>1.721</td></tr>
-<tr><td>Gemini 3.1 Flash Live</td><td>38.89%</td><td>0.457</td><td>1.370</td></tr>
-<tr><td>Seeduplex</td><td>15.94%</td><td>0.548</td><td>1.668</td></tr>
-<tr><td>Freeze-Omni</td><td>23.08%</td><td>1.149</td><td>1.189</td></tr>
-<tr><td>MiniCPM</td><td>39.29%</td><td>1.847</td><td>1.533</td></tr>
-<tr><td>Moshi</td><td>8.33%</td><td>0.945</td><td>4.704</td></tr>
-<tr><td>PersonaPlex</td><td>31.58%</td><td>0.631</td><td><strong>0.343</strong></td></tr>
+<tr><td>GPT-Realtime-2.1</td><td align="center"><strong>56.18%</strong></td><td align="center"><strong>0.273</strong></td><td align="center">1.721</td></tr>
+<tr><td>Gemini 3.1 Flash Live</td><td align="center">38.89%</td><td align="center">0.457</td><td align="center">1.370</td></tr>
+<tr><td>Seeduplex</td><td align="center">15.94%</td><td align="center">0.548</td><td align="center">1.668</td></tr>
+<tr><td>Freeze-Omni</td><td align="center">23.08%</td><td align="center">1.149</td><td align="center">1.189</td></tr>
+<tr><td>MiniCPM</td><td align="center">39.29%</td><td align="center">1.847</td><td align="center">1.533</td></tr>
+<tr><td>Moshi</td><td align="center">8.33%</td><td align="center">0.945</td><td align="center">4.704</td></tr>
+<tr><td>PersonaPlex</td><td align="center">31.58%</td><td align="center">0.631</td><td align="center"><strong>0.343</strong></td></tr>
 </tbody>
 </table>
 </td>
@@ -52,13 +52,13 @@ In the context of full-duplex modeling, Anchoring is an interruption during an o
 <tr><th>Model</th><th>ACC ↑</th><th>Stop Latency (s) ↓</th><th>Response Latency (s) ↓</th></tr>
 </thead>
 <tbody>
-<tr><td>GPT-Realtime-2.1</td><td><strong>81.00%</strong></td><td><strong>0.403</strong></td><td>1.769</td></tr>
-<tr><td>Gemini 3.1 Flash Live</td><td>43.75%</td><td>0.730</td><td>1.277</td></tr>
-<tr><td>Seeduplex</td><td>2.08%</td><td>0.864</td><td>1.681</td></tr>
-<tr><td>Freeze-Omni</td><td>10.00%</td><td>2.731</td><td>1.860</td></tr>
-<tr><td>MiniCPM</td><td>35.90%</td><td>3.149</td><td>0.989</td></tr>
-<tr><td>Moshi</td><td>10.26%</td><td>1.057</td><td>8.714</td></tr>
-<tr><td>PersonaPlex</td><td>28.40%</td><td>2.078</td><td><strong>0.350</strong></td></tr>
+<tr><td>GPT-Realtime-2.1</td><td align="center"><strong>81.00%</strong></td><td align="center"><strong>0.403</strong></td><td align="center">1.769</td></tr>
+<tr><td>Gemini 3.1 Flash Live</td><td align="center">43.75%</td><td align="center">0.730</td><td align="center">1.277</td></tr>
+<tr><td>Seeduplex</td><td align="center">2.08%</td><td align="center">0.864</td><td align="center">1.681</td></tr>
+<tr><td>Freeze-Omni</td><td align="center">10.00%</td><td align="center">2.731</td><td align="center">1.860</td></tr>
+<tr><td>MiniCPM</td><td align="center">35.90%</td><td align="center">3.149</td><td align="center">0.989</td></tr>
+<tr><td>Moshi</td><td align="center">10.26%</td><td align="center">1.057</td><td align="center">8.714</td></tr>
+<tr><td>PersonaPlex</td><td align="center">28.40%</td><td align="center">2.078</td><td align="center"><strong>0.350</strong></td></tr>
 </tbody>
 </table>
 </td>
