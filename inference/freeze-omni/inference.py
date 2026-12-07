@@ -6,6 +6,7 @@ import argparse
 import importlib
 import json
 import time
+import traceback
 from contextlib import redirect_stderr, redirect_stdout
 from datetime import datetime, timezone
 from pathlib import Path
@@ -18,9 +19,11 @@ def main() -> int:
     parser.add_argument("--prefix", default="dynamic_")
     parser.add_argument("--overwrite", action="store_true")
     parser.add_argument("--validate-only", action="store_true")
-    parser.add_argument("--max-extra-seconds", type=float, default=120.0)
+    parser.add_argument("--max-extra-seconds", type=float, default=600.0)
     parser.add_argument("--fail-fast", action="store_true")
     args = parser.parse_args()
+    if args.max_extra_seconds <= 0:
+        parser.error("max-extra-seconds must be positive")
     if any(c in args.prefix for c in ("/", "\\")):
         parser.error("prefix must be a filename prefix")
     root = args.root_dir.expanduser().resolve()
@@ -54,7 +57,7 @@ def main() -> int:
                     if client.run(10.0):
                         break
                     if attempt == 19:
-                        raise RuntimeError("Incomplete Freeze-Omni session; inspect server log")
+                        raise RuntimeError(f"Incomplete Freeze-Omni session: {client.failure_reason}")
                     time.sleep(3.0)
                 (logs / "summary.json").write_text(json.dumps({"termination_reason": client.termination_reason,
                     "tail_limit_seconds": args.max_extra_seconds, "timing": client.timing}) + "\n")
@@ -65,7 +68,8 @@ def main() -> int:
             completion.write_text(json.dumps({"attempt": stamp, "output": str(output)}) + "\n")
             print(f"[ok] {sample.name}", flush=True)
         except Exception as exc:
-            (logs / "error.json").write_text(json.dumps({"error_type": type(exc).__name__}) + "\n")
+            (logs / "error.json").write_text(json.dumps({"error_type": type(exc).__name__,
+                "message": str(exc), "traceback": traceback.format_exc()}) + "\n")
             failures += 1
             print(f"[failed] {sample.name}: {type(exc).__name__}", flush=True)
             if args.fail_fast:

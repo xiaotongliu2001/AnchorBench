@@ -65,6 +65,10 @@ class FreezeOmniClient:
         self.completed = False
         self.rejected = False
         self.failure_reason = ""
+        self.termination_reason = "incomplete"
+        self.timing = {}
+        self.received_bytes = 0
+        self.max_pending_bytes = 0
 
         self.sio = socketio.Client(
             ssl_verify=False,
@@ -79,12 +83,22 @@ class FreezeOmniClient:
 
     def _on_connect(self):
         print(f"[SIO] connected: {self.inp}", flush=True)
-        asyncio.run(self._stream())
+        try:
+            asyncio.run(self._stream())
+        except Exception as exc:
+            # Socket.IO callbacks run on a background thread; propagate failure to run().
+            self.failure_reason = f"{type(exc).__name__}: {exc}"
+            self.termination_reason = "stream_error"
+            import traceback
+
+            traceback.print_exc()
+            self.sio.disconnect()
 
     def _on_disconnect(self):
         print("[SIO] disconnected", flush=True)
 
     def _on_audio(self, data: bytes):
+        self.received_bytes += len(data)
         self.audio_q.put(data)
         self.muted = False
 
@@ -146,6 +160,7 @@ class FreezeOmniClient:
                 self._drain_logs()
                 while not self.audio_q.empty():
                     self.pending.extend(self.audio_q.get())
+                self.max_pending_bytes = max(self.max_pending_bytes, len(self.pending))
 
                 chunk = b"" if self.muted else self.pending[:RX_BYTES]
                 self.pending = self.pending[RX_BYTES:]
@@ -156,21 +171,22 @@ class FreezeOmniClient:
                 await pace()
 
             received_tts = bool(self.pending)
-            first_tts_deadline = time.time() + max(self.flush_seconds, 5.0)
-            quiet_until = time.time() + self.flush_seconds
-            hard_stop = time.time() + self.max_extra_seconds
+            first_tts_deadline = time.monotonic() + max(self.flush_seconds, 5.0)
+            quiet_until = time.monotonic() + self.flush_seconds
+            hard_stop = time.monotonic() + self.max_extra_seconds
             self.termination_reason = "tail_limit"
-            while time.time() < hard_stop:
+            while time.monotonic() < hard_stop:
                 self.sio.emit("audio", compact_json({"audio": list(silence_frame.tobytes()), "sample_rate": SEND_SR}))
                 self._drain_logs()
                 while not self.audio_q.empty():
                     self.pending.extend(self.audio_q.get())
                     received_tts = True
-                    quiet_until = time.time() + self.flush_seconds
+                    quiet_until = time.monotonic() + self.flush_seconds
+                self.max_pending_bytes = max(self.max_pending_bytes, len(self.pending))
                 if (
                     not self.pending
-                    and time.time() >= quiet_until
-                    and (received_tts or time.time() >= first_tts_deadline)
+                    and time.monotonic() >= quiet_until
+                    and (received_tts or time.monotonic() >= first_tts_deadline)
                 ):
                     self.termination_reason = "quiet"
                     break
@@ -184,7 +200,11 @@ class FreezeOmniClient:
 
             self.timing = {"audio_seconds": frames_written * frame_dur,
                            "stream_wall_seconds": time.monotonic() - started,
-                           "max_frame_lateness_seconds": max_lateness}
+                           "max_frame_lateness_seconds": max_lateness,
+                           "input_seconds": len(wav) / SEND_SR,
+                           "received_audio_seconds": self.received_bytes / (RECV_SR * 2),
+                           "pending_audio_seconds": len(self.pending) / (RECV_SR * 2),
+                           "max_pending_audio_seconds": self.max_pending_bytes / (RECV_SR * 2)}
 
         self._write_log()
         self.completed = True

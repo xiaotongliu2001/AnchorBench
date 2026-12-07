@@ -34,3 +34,15 @@ python inference/freeze-omni/inference.py Evaluation/model_under_test/<task> --p
 # Inference with interruption: dynamic_input.wav → dynamic_output.wav
 python inference/freeze-omni/inference.py Evaluation/model_under_test/<task> --prefix dynamic_ --server-url 127.0.0.1:8081
 ```
+
+## 4. Options
+
+| Argument | Description | Default |
+| --- | --- | --- |
+| `root_dir` | Task directory containing numbered sample directories | Required |
+| `--server-url` | Server address as `host:port`, for example `127.0.0.1:8081`; the client connects over HTTPS | Required |
+| `--prefix` | Input and output filename prefix, typically `clean_` or `dynamic_` | `dynamic_` |
+| `--max-extra-seconds` | Maximum additional streaming time after the input ends, in seconds | `600` |
+| `--overwrite` | Regenerate outputs, including samples with completion markers | Disabled |
+| `--validate-only` | Check sample discovery and input file existence, then exit | Disabled |
+| `--fail-fast` | Exit when a sample fails after applicable session retries | Disabled |
