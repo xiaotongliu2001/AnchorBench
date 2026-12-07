@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="logo.jpg" alt="AnchorBench logo" width="200">
+  <img src="logo.jpg" alt="AnchorBench logo" width="70%">
 </p>
 
 # AnchorBench: A Benchmark for Evaluating Speech Progress Awareness in Full-Duplex Models
