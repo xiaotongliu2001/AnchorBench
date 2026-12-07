@@ -718,7 +718,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--metadata",
         default=None,
-        help="metadata.json; defaults to the audio file's directory",
+        help="metadata.json; defaults to the directory of the supplied --audio path",
     )
     parser.add_argument(
         "--config",
@@ -750,7 +750,7 @@ async def async_main() -> None:
 
     load_dotenv(Path(__file__).resolve().parents[2] / ".env")
     args = build_parser().parse_args()
-    audio_path = Path(args.audio).expanduser().resolve()
+    audio_path = Path(args.audio).expanduser().absolute()
     if args.mode == MODE_SINGLE_TURN:
         metadata_path = None
     else:
