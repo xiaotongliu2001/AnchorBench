@@ -7,9 +7,9 @@ Run all commands from the `Anchor_Bench/` project root.
 ## 1. Set up the environment
 
 ```bash
-conda create -n gpt-realtime -c conda-forge python=3.10 nodejs=18
+conda create -n gpt-realtime -c conda-forge python=3.10 nodejs=18 pip
 conda activate gpt-realtime
-pip install python-dotenv
+python -m pip install python-dotenv
 npm --prefix inference/gpt ci
 ```
 
