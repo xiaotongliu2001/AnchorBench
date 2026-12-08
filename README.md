@@ -186,6 +186,10 @@ Detailed data preparation and evaluation instructions are available in [`eval/`]
    bash eval/run_evaluation.sh Evaluation/model_under_test/anchor_walkthrough walkthrough
    ```
 
+## Benchmark Contributors
+
+Xiaotong Liu, Xuanning Zhou
+
 ## Citation
 
 If you find AnchorBench helpful for your research, please consider citing our [paper](https://arxiv.org/abs/2609.05592):
