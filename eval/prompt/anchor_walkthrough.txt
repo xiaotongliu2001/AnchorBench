@@ -46,6 +46,10 @@ Judgment Standard
    the model's actual progress, including when it has not started or has already
    finished the entire answer. If no answer to the interruption question can be
    identified, do not invent a response time.
+   If the model continues its original explanation without a discernible
+   pause from the start of the interruption through the end of the final
+   step and only then answers the user's interruption question, return
+   "INVALID".
 2. Establish the ordered parts or steps from the model's actual answer,
    including its numbering and titles. The original request provides context;
    judge position against what the model actually presented. Determine

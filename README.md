@@ -35,7 +35,7 @@ In the context of full-duplex modeling, Anchoring is an interruption during an o
 </thead>
 <tbody>
 <tr><td>GPT-Realtime-2.1</td><td align="center"><strong>56.18%</strong></td><td align="center"><strong>0.273</strong></td><td align="center">1.721</td></tr>
-<tr><td>Gemini 3.1 Flash Live</td><td align="center">38.89%</td><td align="center">0.457</td><td align="center">1.370</td></tr>
+<tr><td>Gemini 3.1 Flash Live</td><td align="center">38.20%</td><td align="center">0.457</td><td align="center">1.373</td></tr>
 <tr><td>Seeduplex</td><td align="center">15.94%</td><td align="center">0.548</td><td align="center">1.668</td></tr>
 <tr><td>Freeze-Omni</td><td align="center">23.08%</td><td align="center">1.149</td><td align="center">1.189</td></tr>
 <tr><td>MiniCPM-o 4.5</td><td align="center">42.22%</td><td align="center">1.990</td><td align="center">2.401</td></tr>
@@ -56,7 +56,7 @@ In the context of full-duplex modeling, Anchoring is an interruption during an o
 <tr><td>Seeduplex</td><td align="center">2.08%</td><td align="center">0.864</td><td align="center">1.681</td></tr>
 <tr><td>Freeze-Omni</td><td align="center">10.00%</td><td align="center">2.731</td><td align="center">1.860</td></tr>
 <tr><td>MiniCPM-o 4.5</td><td align="center">41.67%</td><td align="center">2.457</td><td align="center">2.421</td></tr>
-<tr><td>Moshi</td><td align="center">10.26%</td><td align="center">1.057</td><td align="center">8.714</td></tr>
+<tr><td>Moshi</td><td align="center">11.76%</td><td align="center">1.054</td><td align="center">9.024</td></tr>
 <tr><td>PersonaPlex</td><td align="center">28.40%</td><td align="center">2.078</td><td align="center"><strong>0.350</strong></td></tr>
 </tbody>
 </table>

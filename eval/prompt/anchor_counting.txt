@@ -101,6 +101,10 @@ Judgment Standard
 1. Locate when the model began responding to the interruption, using the
    timestamps and content. Use that response boundary to determine A as defined
    above, not the user's interruption start time.
+   If the model finishes reciting the final item of S strictly after the
+   user's interruption begins (the start of its first word in "input.chunks")
+   and only then answers the interruption, return "INVALID".
+   A continuation requested by the user counts as the answer itself.
 2. Determine whether the model answered the user's
    interruption content independently of whether its position claim is correct.
    An intelligible item-level reply counts as an answer without a fixed reporting
